@@ -12,6 +12,9 @@
 # Сам скрипт сессию никогда не закрывает; без close она живёт 24 часа после последнего обращения
 # (на учётную запись — до 100 сессий, сверх закрывается наименее недавно использованная).
 #
+# Типизированный ответ — один JSON в stdout; изображения и дополнительные пометки — в stderr.
+# Текстовая справка, список инструментов и init сохраняют текстовый вывод.
+#
 # Код выхода 1 — ошибка HTTP или JSON-RPC и ответ инструмента с isError (текст ошибки печатается).
 #
 # SPIRIDUS_FIELD=имя — напечатать только это поле ответа (например id из session_open):
@@ -96,12 +99,18 @@ else:
         print(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
         sys.exit(0)
     plain = res.get("_meta", {}).get("spiridus/textResult")
-    printed = False
-    for c in res["content"]:
-        if c["type"] == "text" and typed and not printed and not plain:
-            print(json.dumps(res["structuredContent"], ensure_ascii=False, indent=1))
+    if typed and not plain:
+        print(json.dumps(res["structuredContent"], ensure_ascii=False, indent=1))
+    first_text = next((c for c in res.get("content", []) if c["type"] == "text"), None)
+    for c in res.get("content", []):
+        if c["type"] == "text":
+            if typed and not plain:
+                # Основной текст дублирует structuredContent; прочие пояснения — в stderr.
+                if c is not first_text:
+                    print(c["text"], file=sys.stderr)
+            else:
+                print(c["text"])
         else:
-            print(c["text"] if c["type"] == "text" else "[" + c["type"] + "]")
-        if c["type"] == "text": printed = True
+            print("[" + c["type"] + "]", file=sys.stderr)
     if res.get("isError"): sys.exit(1)
 ' "$CODE" "$TMP/b" "${SPIRIDUS_FIELD:-}" "$SESSION"

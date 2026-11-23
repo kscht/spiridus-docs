@@ -46,3 +46,8 @@
   https://www.naturalearthdata.com/
   examples/documents/03-shapes-maps.md
   Упрощено, части объединены, русские названия.
+
+CreativeML OpenRAIL-M (22.08.2022) — Robin Rombach, Patrick Esser и contributors
+  Полный неизменённый текст: LICENSE-CreativeML-OpenRAIL-M.txt
+  https://web.archive.org/web/20221231061844id_/https://huggingface.co/spaces/CompVis/stable-diffusion-license/raw/main/license.txt
+  blocks/comfy.md (лицензия модели SD 1.5; не лицензия документации Spiridus).

@@ -24,6 +24,7 @@
 | [`font`](font.md) | font — шрифт в документе |
 | [`form`](form.md) | form — анкеты, проверочные вопросы и учебные задания |
 | [`freecad`](freecad.md) | freecad — модель FreeCAD с параметрами |
+| [`freecad-script`](freecad-script.md) | freecad-script — Python FreeCAD на открытой модели |
 | [`glsl`](glsl.md) | glsl — шейдер GLSL ES 3.00 |
 | [`hdl`](hdl.md) | hdl — Verilog, SystemVerilog, VHDL со схемой и ресурсами |
 | [`hlsl`](hlsl.md) | HLSL и Slang — пиксельные шейдеры |
@@ -32,6 +33,7 @@
 | [`mermaid`](mermaid.md) | mermaid — схемы Mermaid |
 | [`modelica`](modelica.md) | modelica — модель Modelica и графики расчёта |
 | [`mol3d`](mol3d.md) | mol3d — молекула в 3D |
+| [`netlab`](netlab.md) | Сетевая лабораторная |
 | [`openscad`](openscad.md) | openscad — 3D-модель OpenSCAD |
 | [`plantuml`](plantuml.md) | plantuml — схемы PlantUML |
 | [`propis`](propis.md) | propis — пропись |
@@ -47,7 +49,7 @@
 | [`svg`](svg.md) | svg — произвольный рисунок |
 | [`table`](table.md) | table — таблица с объединёнными ячейками |
 | [`tabulator`](tabulator.md) | tabulator — интерактивная таблица Tabulator |
-| [`terminal`](terminal.md) | Учебный терминал |
+| [`terminal`](terminal.md) | Терминал |
 | [`tikz`](tikz.md) | tikz — рисунки на TeX |
 | [`tts`](tts.md) | tts — сохранённая синтезированная речь |
 | [`vcd`](vcd.md) | vcd — осциллограммы симуляции |

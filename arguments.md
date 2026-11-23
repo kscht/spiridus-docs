@@ -39,7 +39,7 @@
 
 ### `source_catalog` — Источники проекта
 
-Источники проекта, доступные вашей роли: сам проект, файлы данных и сохранённые Source; id, тип, версия, действия, режим хранения. Скрытые источники не перечисляются.
+Источники проекта, доступные вашей роли: сам проект, файлы данных и сохранённые Source; id, тип, версия, действия, режим хранения. Скрытые источники не перечисляются. packages — доступные декларации name@version, digest и termsHash; обнаружение не создаёт подключения.
 
 **Условная доступность: оператор включил API источников и модель Source, выпуск проектов наступил. Группа пока недоступна из Code Mode.**
 
@@ -76,7 +76,7 @@
 
 ### `source_read` — Пакетное чтение источника
 
-До 50 текстовых объектов одного снимка; cursor привязан к снимку, смена — 409. Проект — голова main, ресурсы через project_read. Сохранённый Source — pin или разрешённый snapshotId; binary/too-large без подписи. Тексты untrusted. Code Mode за SOURCES_CODE_MODE=1: только ProjectSource, страница до 512 КиБ, 100 логических чтений и 8 МиБ ответов за сценарий.
+До 50 текстовых объектов одного снимка; cursor привязан к снимку, смена — 409. Проект — голова main, ресурсы через project_read. Сохранённый Source — pin или разрешённый snapshotId; binary/too-large без подписи. Тексты untrusted. Code Mode за SOURCES_CODE_MODE=1: ProjectSource из code_run.projects либо один без набора, страница до 512 КиБ, 100 логических чтений и 8 МиБ ответов за сценарий. Сохранённый Source — один неизменяемый снимок, только одноразовый code_run без session/фона и сохранения производных.
 
 **Условная доступность: оператор включил API источников и модель Source, выпуск проектов наступил. Группа пока недоступна из Code Mode.**
 
@@ -189,7 +189,7 @@ query — ответ запроса новым .json с base, editor+. materiali
 
 ### `source_attach` — Подключение источника
 
-connect без storageMode — файловый пилот SQLite/JSONL; с ним — Source с name/type/path/scope/license и acknowledge. detach — sourceId, для сохранённого Source также revision; admin+. Межпроектные grants — позже.
+connect без storageMode — файловый пилот SQLite/JSONL; с ним — Source с name/type/path/scope/license и acknowledge. detach — sourceId, для сохранённого Source также revision; admin+. declaration — точная name@version из packages каталога, license.termsHash — её условия; режим и возможности ограничены декларацией. Межпроектные grants — позже.
 
 **Условная доступность: оператор включил API источников и модель Source, выпуск проектов наступил. Группа пока недоступна из Code Mode.**
 
@@ -208,6 +208,7 @@ connect без storageMode — файловый пилот SQLite/JSONL; с ни
 | `license` |  | объект { copy, termsHash } |  |
 | `license.copy` | да | `true` / `false` |  |
 | `license.termsHash` | да | строка `^[a-f0-9]{64}$` |  |
+| `declaration` |  | строка |  |
 | `revision` |  | целое от 1 |  |
 
 ### `source_manage` — Настройка источника
@@ -294,7 +295,7 @@ status — свежесть кеша; warm — прогрев проверенн
 
 ### `project_search` — Найти фрагменты в проекте
 
-Поиск ru/en по видимым статьям и коду головы main, reader+. Цитаты untrusted, для клиента/LLM; путь, строки, commit и coverage. Без гостей, истории и текстов в журнале. Code Mode — чтение одного ProjectSource за SOURCES_CODE_MODE=1. Справка: render_block_docs projects.
+Поиск ru/en по видимым статьям и коду головы main, reader+. Цитаты untrusted, для клиента/LLM; путь, строки, commit и coverage. Без гостей, истории и текстов в журнале. Code Mode за SOURCES_CODE_MODE=1: один ProjectSource либо явный набор code_run.projects с общими бюджетами. Справка: render_block_docs projects.
 
 **Условная доступность: только при `PROJECT_SEARCH_ENABLED=1`.**
 
@@ -351,15 +352,16 @@ CriticMarkup: list, accept/reject одного (start/end/raw), accept-all/rejec
 
 ### `project_publish` — Публичный сайт проекта
 
-Только admin/owner по просьбе пользователя, за PUBLIC_SITES_ENABLED. status: явная настройка, effective с source, policyCommit, опубликованные версии/behind и состояния ссылок без секретов. path — статья, folder — папка без завершающего /; пустая строка — корень. visibility с точным base: inherit/private либо public с access all/link; меняет YAML, но не публикует. Перед public прочитайте warnings, подтвердите видимый путь в confirmPath. plan с base и operation publish|unpublish возвращает полный состав, ресурсы, исключения, предупреждения и id. После проверки передайте id в plan действия publish/update/unpublish с теми же base и path/folder. update включает новые разрешённые статьи папки; версии снаружи поддерева сохраняются. Снятие не меняет YAML. settings меняет только name. rotate/revoke требуют source и generation из status; expires — будущая ISO-дата/null; новая ссылка возвращается один раз. Каждая явная public+link имеет свою область; корневой токен не открывает соседние. Прежние сайты требуют отдельной миграции, здесь она не запускается. Встраивания закрыты. share/unshare требуют PROJECTS_SHARED=1 и сохраняют отдельные метки ресурсов 0074; status возвращает shared/sharing. Новый манифест сохраняет метки между публикациями, но sharing остаётся inactive и внешняя выдача закрыта до отдельного согласования зависимостей и отзыва.
+За PROJECT_THEMES_ENABLED: theme-status — коммит темы и behind; theme-publish с base, generation из theme-status и необязательным version явно закрепляет публичную тему; theme-unpublish с base/generation возвращает встроенную. Правки JSON и публикация статей тему не обновляют. Только admin/owner по просьбе пользователя, за PUBLIC_SITES_ENABLED. status: явная настройка, effective с source, policyCommit, опубликованные версии/behind и состояния ссылок без секретов. path — статья, folder — папка без завершающего /; пустая строка — корень. visibility с точным base: inherit/private либо public с access all/link; меняет YAML, но не публикует. Перед public прочитайте warnings, подтвердите видимый путь в confirmPath. plan с base и operation publish|unpublish возвращает полный состав, ресурсы, исключения, предупреждения и id. После проверки передайте id в plan действия publish/update/unpublish с теми же base и path/folder. update включает новые разрешённые статьи папки; версии снаружи поддерева сохраняются. Снятие не меняет YAML. settings меняет только name; адрес — https://<name>.<domain>. domain — один из status.domains; старый адрес 90 дней редиректит до rotate/revoke или снятия. rotate/revoke требуют source и generation из status; expires — будущая ISO-дата/null; новая ссылка возвращается один раз. Каждая явная public+link имеет свою область; корневой токен не открывает соседние. Прежние сайты требуют отдельной миграции, здесь она не запускается. Встраивания закрыты. share/unshare требуют PROJECTS_SHARED=1 и сохраняют отдельные метки ресурсов 0074; status возвращает shared/sharing. Новый манифест сохраняет метки между публикациями. Без выключенного по умолчанию SHARED_RESOURCE_CASCADE внешняя выдача закрыта; в пилоте план закрепляет полный состав точных опубликованных all-версий источника, отзыв синхронно закрывает зависимый сайт. keep=1 пока не принимается.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
 | `project` | да | строка до 80 знаков | slug или id проекта (p-…) |
-| `action` | да | `visibility`, `plan`, `publish`, `update`, `unpublish`, `settings`, `rotate`, `revoke`, `status`, `share`, `unshare` | share/unshare доступны при PROJECTS_SHARED=1 |
+| `action` | да | `visibility`, `plan`, `publish`, `update`, `unpublish`, `settings`, `domain`, `rotate`, `revoke`, `status`, `share`, `unshare`, `theme-status`, `theme-publish`, `theme-unpublish` | share/unshare доступны при PROJECTS_SHARED=1 |
 | `path` |  | строка до 500 знаков | путь ≤500 байт UTF-8; сегмент ≤255; NFKC; латиница/кириллица, цифры, пробел, ._- |
 | `folder` |  | строка до 500 знаков | Вместо path; пустая строка — корень |
 | `base` |  | строка `^(?:[a-f0-9]{40}\|[a-f0-9]{64})$` |  |
+| `version` |  | строка `^(?:[a-f0-9]{40}\|[a-f0-9]{64})$` | Для theme-publish: коммит темы; по умолчанию base |
 | `visibility` |  | `inherit`, `private`, `public` |  |
 | `access` |  | `all`, `link` |  |
 | `confirmPath` |  | строка до 500 знаков |  |
@@ -368,6 +370,7 @@ CriticMarkup: list, accept/reject одного (start/end/raw), accept-all/rejec
 | `source` |  | строка до 501 знаков |  |
 | `generation` |  | строка `^[a-f0-9]{64}$` |  |
 | `name` |  | строка до 63 знаков |  |
+| `domain` |  | строка до 253 знаков |  |
 | `expires` |  | строка до 32 знаков или `null` |  |
 
 ### `project_datasource` — Источники данных проекта
@@ -397,7 +400,7 @@ SQLite и JSONL(.gz/.zst), REST за отдельным флагом. connect/cr
 
 ### `project_write` — Записать в проект
 
-Общие ресурсы project:<slug>/<путь> в ссылках и полях блоков закрепляются при вставке в @sha256; @commit выбирает версию и нормализуется в sha256. ?update=auto следует последней версии. Нужна действующая метка public источника; отзыв и стирание закрывают обе формы. keep пока недоступен. Темы spiridus/theme.json и spiridus/theme.public.json в корне или папке: put с content (JSON), read — текст; copy/move/restore/delete по тем же путям, без base64/ref. convert-theme с paths и base явно преобразует прежние ресурсы после чтения и проверки их байтов. Вся пачка проверяется атомарно, темы не статьи. Один коммит в main проекта. Если все файлы совпадают, коммита нет: unchanged: true, commit и base — текущая голова. base — commit из project_read (null — пустой проект); после base изменились пути записи или исчезли цели ссылок статьи — 409: error содержит commit (текущая голова), base, reason и paths; project_read — перечитайте дерево и статьи, сравните с версией base, перенесите свою правку с сохранением чужой и повторите с новым base. Только замена base затирает чужой текст; автоматического слияния одной статьи нет. op "put" — files [{path, content}] создать или заменить статьи .md (в объявленных ссылочных полях блоков ссылки artifact:/private:/artifacts материализуются в новый каталог; вне полей запрещены; blob: запрещён); ресурс (не .md, до 12 000 000 байт) — один файл {path, base64} или {path, ref: свой "upload:…", "artifact:…" из files_publish или "private:…" расчёта с этим проектом}, в статье — относительная ссылка ![]\(media/x.png); "move" — from → to (у набора укажите весь каталог; ссылки статей на этот путь шлюз правит сам, у статьи — и её ссылки от нового места); "restore" — paths статей из version вместе с необходимыми наборами; "delete" — ресурс paths[0] (на него не должны ссылаться статьи); "copy" — ресурс from из проекта source (по умолчанию этот) и version в to. Ответ: url (для пакета — корень проекта), urls по путям; put — warnings о пропавших якорях и смене цели, сгруппированные по фрагменту. Сообщение и автора коммита задаёт шлюз. Наборы bpmn/comfy/digitaljs/font/freecad/hdl/hlsl/slang/lean/modelica/plantuml/qet/qiskit/stl/structurizr/tts/vcd: передайте готовый блок от инструмента с project в put — результат этого проекта материализуется в новый каталог, ссылочные поля станут относительными путями. FreeCAD model:, STL file: и font file:/compare: — входы; собственные upload: разрешены только в объявленных входах. Публичные fonts: не копируются. HDL и DigitalJS одного синтеза — общий набор; отдельные файлы набора не меняются. Для остальных нотаций: в статье проекта блок с result: пока не работает. Сохраните SVG/PNG ресурсом через project_write {path, ref: "private:…"} и вставьте обычной Markdown-картинкой ![]\(media/…svg). Инструменты песочниц вызывайте с project (editor и выше): без него результаты публичны. private: — промежуточный результат, в тексте статьи он не поддерживается. Живая схема и сверка исходника при замене картинкой не сохраняются; VCD/STL можно вставить текстом в пределах формата и размера статьи. В статье с блоком результата оставшаяся upload: вне объявленных входных полей также запрещена; обычные статьи с примерами upload: сохраняются. Не публикуйте закрытые результаты через files_publish.
+Общие ресурсы project:<slug>/<путь> в ссылках и полях блоков закрепляются при вставке в @sha256; @commit выбирает версию и нормализуется в sha256. ?update=auto следует последней версии. Нужна действующая метка public источника; отзыв и стирание закрывают обе формы. keep пока недоступен. Темы spiridus/theme.json и spiridus/theme.public.json в корне или папке: put с content (JSON), read — текст; copy/move/restore/delete по тем же путям, без base64/ref. convert-theme с paths и base явно преобразует прежние ресурсы после чтения и проверки их байтов. Вся пачка проверяется атомарно, темы не статьи. Один коммит в main проекта. Если все файлы совпадают, коммита нет: unchanged: true, commit и base — текущая голова. base — commit из project_read (null — пустой проект); после base изменились пути записи или исчезли цели ссылок статьи — 409: error содержит commit (текущая голова), base, reason и paths; project_read — перечитайте дерево и статьи, сравните с версией base, перенесите свою правку с сохранением чужой и повторите с новым base. Только замена base затирает чужой текст; автоматического слияния одной статьи нет. op: "put" и files: [{path, content}] — поля верхнего уровня аргументов рядом с project и base, не объект put: {files: […]}. Пример: {project: "atlas", base: null, op: "put", files: [{path: "Начало.md", content: "# Начало"}]} (base: null — только для пустого проекта). Создать или заменить статьи .md (в объявленных ссылочных полях блоков ссылки artifact:/private:/artifacts материализуются в новый каталог; вне полей запрещены; blob: запрещён); ресурс (не .md, до 12 000 000 байт) — один файл {path, base64} или {path, ref: свой "upload:…", "artifact:…" из files_publish или "private:…" расчёта с этим проектом}, в статье — относительная ссылка ![]\(media/x.png); "move" — from → to (у набора укажите весь каталог; ссылки статей на этот путь шлюз правит сам, у статьи — и её ссылки от нового места); "restore" — paths статей из version вместе с необходимыми наборами; "delete" — ресурс paths[0] (на него не должны ссылаться статьи); "copy" — ресурс from из проекта source (по умолчанию этот) и version в to. Ответ: url (для пакета — корень проекта), urls по путям; put — warnings о пропавших якорях и смене цели, сгруппированные по фрагменту. Сообщение и автора коммита задаёт шлюз. Наборы bpmn/comfy/digitaljs/font/freecad/freecad-script/hdl/hlsl/slang/lean/modelica/plantuml/qet/qiskit/stl/structurizr/tts/vcd: передайте готовый блок от инструмента с project в put — результат этого проекта материализуется в новый каталог, ссылочные поля станут относительными путями. FreeCAD model:, STL file: и font file:/compare: — входы; собственные upload: разрешены только в объявленных входах. Публичные fonts: не копируются. HDL и DigitalJS одного синтеза — общий набор; отдельные файлы набора не меняются. Для остальных нотаций: в статье проекта блок с result: пока не работает. Сохраните SVG/PNG ресурсом через project_write {path, ref: "private:…"} и вставьте обычной Markdown-картинкой ![]\(media/…svg). Инструменты песочниц вызывайте с project (editor и выше): без него результаты публичны. private: — промежуточный результат, в тексте статьи он не поддерживается. Живая схема и сверка исходника при замене картинкой не сохраняются; VCD/STL можно вставить текстом в пределах формата и размера статьи. В статье с блоком результата оставшаяся upload: вне объявленных входных полей также запрещена; обычные статьи с примерами upload: сохраняются. Не публикуйте закрытые результаты через files_publish.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
@@ -574,6 +577,19 @@ HLS 720p ≤10 мин. CPU: blob: ≤5 ГиБ, прочее ≤32 МиБ; CAS �
 | `build` |  | строка | точная сборка |
 | `project` |  | строка | проект Spiridus: slug/id |
 
+### `ffmpeg_encode_frames` — Кадры PNG в MP4
+
+PNG в порядке frames → H.264 MP4 + постер. Без сети, 24/30 fps, 720p/1080p, до 300 кадров / 32 МиБ, кадр ≤8 МиБ и 1920×1080, выход ≤60 МиБ, 300 с. CPU x264; NVENC — явная GPU-сборка, только неконфиденциальные входы.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `frames` | да | массив до 300: ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` |  |
+| `fps` |  | `24` или `30` |  |
+| `size` |  | `720p`, `1080p` |  |
+| `codec` |  | `libx264`, `h264_nvenc` |  |
+| `build` |  | строка | точная сборка |
+| `project` |  | строка | проект Spiridus: slug/id |
+
 ### `text_parse` — Синтаксический разбор русского текста
 
 Разобрать предложения одним или несколькими синтаксическими анализаторами в песочнице text.run: дерево зависимостей, часть речи, лемма и признаки — в формате CoNLL-U (Universal Dependencies). Ответ — готовый блок ```conllu для документа (рисует дерево; термины UD и школьные; несколько анализаторов — друг под другом с расхождениями, см. render_block_docs conllu), время и лицензия каждого анализатора. Анализаторы (точность LAS на Taiga / SynTagRus, скорость): udpipe2 — точнее всех (85.7 / 93.4), медленный, ~20 предложений/с, головы разбора udpipe2-taiga (соцсети), -gsd (Википедия), -poetry (стихи); stanza (81.7 / 92.1, ~30–50/с); spacy-md, spacy-lg (74 / 82.6, сотни/с); udpipe — UDPipe 1 (71 / 81.3); slovnet (66 / 77, самый быстрый). Модели UDPipe и Stanza — лицензии CC BY-NC-SA (некоммерческие). До 60 предложений.
@@ -632,6 +648,12 @@ Chromium: раскладка, подписи, interact. markdown/markdown_file �
 | `documents[].markdown_file` |  | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | .md ≤512 КиБ: свой upload:/private: |
 | `project` |  | строка | id или slug |
 | `path` |  | строка | путь статьи .md в проекте |
+| `site` |  | объект { mode, page, themeCommit, overrides, scope } | Каркас темы за PROJECT_THEMES_ENABLED: page — корень (пустая строка), папка или статья; public по умолчанию использует закрепление. themeCommit/overrides — приватный неопубликованный предпросмотр editor+. scope — область существующего допуска link. Без theme — обе палитры, widths по умолчанию [390,760,1280]. interact line:0 — весь каркас. |
+| `site.mode` | да | `internal`, `public` |  |
+| `site.page` | да | строка до 1 К знаков |  |
+| `site.themeCommit` |  | строка `^[a-f0-9]{40}(?:[a-f0-9]{24})?$` |  |
+| `site.overrides` |  | объект |  |
+| `site.scope` |  | строка до 1 К знаков |  |
 | `paths` |  | массив до 500: строка | статьи фоновой проверки |
 | `since` |  | строка | commit или private: отчёта |
 | `commit` |  | строка | commit проекта; читателю закрыт |
@@ -641,8 +663,8 @@ Chromium: раскладка, подписи, interact. markdown/markdown_file �
 | `widths` |  | массив до 3: целое 320–1600 | ширины окна; по умолчанию [760,390] |
 | `shots` |  | `blocks`, `page`, `none` | снимки: blocks — проблемные блоки и страница (по умолчанию), page — только страница, none — без снимков |
 | `theme` |  | `light`, `dark` | тема читателя: light (по умолчанию) или dark — как в тёмной теме системы |
-| `interact` |  | массив до 6: объект { line, width, steps } | сценарии: проверить живой блок мышью, касанием и клавишами, как читатель. Документ рисуется второй раз вживую (фреймы запускателя), блок выводится на экран, шаги — настоящим вводом браузера, он доходит и во фреймы. Точка — [x, y] доли рамки рисунка блока (фрейм, холст, картинка; [0.5, 0.5] — центр) CSS-селектор внутри блока ("button.py-btn") или {text: "Москва"} — подпись на странице или внутри фрейма (легенда, узел схемы, кнопка). Действия: hover, click, dblclick, rightclick, tap (касание), drag {from, to}, wheel {at, dy}, key ("Enter", "ArrowRight", "Escape", символ; с modifiers), type (вставить текст в поле с фокусом), wait (мс), waitFor (ждать текст в блоке или его фреймах, timeout), read (вернуть текст блока и его фреймов — подсказки, вывод программы), clipboard (вернуть, что скопировали в буфер обмена кнопки и щелчки страницы), shot (снимок блока). Таблицы Markdown — тоже блоки: строка — та, где заголовок таблицы. shot: true в любом шаге — снимок после него; after — пауза после действия, мс (по умолчанию 350). У снимка changed — отличается ли он от предыдущего снимка сценария (первый снимок — перед шагами) |
-| `interact[].line` | да | целое от 1 | строка ограждения ``` блока в исходнике (как line в замечаниях) |
+| `interact` |  | массив до 6: объект { line, width, steps } | Живой блок: настоящий ввод Chromium, включая фреймы; повторная отрисовка. line — строка fence/таблицы, 0 — каркас site. Точка: [x,y] доли рамки, CSS или {text:...}. Действия hover/click/dblclick/rightclick/tap/drag/wheel/key/type/wait/waitFor; read/clipboard/shot — текст/буфер/снимок. after — пауза мс, обычно 350; shot.changed — отличие от предыдущего снимка (первый — перед сценарием). Формат и примеры: render_block_docs check. |
+| `interact[].line` | да | целое от 0 | 0 — каркас site; иначе строка ограждения ``` блока в исходнике (как line в замечаниях) |
 | `interact[].width` |  | целое 320–1600 | ширина окна; меньше 600 — телефон с касаниями; по умолчанию первая из widths |
 | `interact[].steps` | да | массив до 40: объект { hover, click, dblclick, rightclick, tap, drag, wheel, key, modifiers, type, wait, waitFor, timeout, read, clipboard, shot, after } | шаги по порядку, в каждом одно действие |
 | `interact[].steps[].hover` |  | любое |  |
@@ -764,12 +786,13 @@ Chromium: раскладка, подписи, interact. markdown/markdown_file �
 
 ### `code_run` — Code Mode: сценарий инструментов
 
-JS/Python без сети: tools от вашего имени; return — итог. Большие ответы — private:; GET /api/v1/private/<id>/<имя>?sign=1. После чтения проекта ответ принадлежит ему. До 20 вызовов, 300 с, 2 ГБ. Типы: render_block_docs code.
+JS/Python без сети: tools от вашего имени; return — итог. Большие ответы — private:; GET /api/v1/private/<id>/<имя>?sign=1. После чтения проекта ответ принадлежит ему. За SOURCES_CODE_MODE=1 projects выбирает набор ProjectSource для обхода с общими бюджетами. До 20 вызовов, 300 с, 2 ГБ. Типы: render_block_docs code.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
 | `language` | да | `javascript`, `python` |  |
 | `code` | да | строка до 256 К знаков |  |
+| `projects` |  | массив до 20: строка `^p-[a-f0-9]{24}$` | Явный набор ProjectSource для обхода; без него доступен один источник. Права проверяются при каждом чтении; общие бюджеты не увеличиваются. |
 | `session` |  | строка `^[a-f0-9]{24}$` |  |
 
 ### `search` — Поиск инструментов
@@ -810,6 +833,27 @@ JS/Python без сети: tools от вашего имени; return — ито
 |---|---|---|---|
 | `ref` | да | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | ссылка на картинку |
 | `max` |  | целое 64–1024 | наибольшая сторона, по умолчанию 768 |
+
+### `netlab_run` — Сетевая лаборатория
+
+Пилот сетевых лабораторий, выключен в production. Всегда возвращает id фонового задания: job_status / job_cancel. До трёх открытых образов из установленного каталога по digest, без выхода в LAN/интернет/соседние лаборатории. Низший приоритет: GPU-задание вытесняет лабораторию, статус preempted, без автоматического повтора. Результаты приватны: структурированные проверки и обезличенные конфигурации. Сырой поток консоли только в памяти задания, при ошибке — код, тип и номер шага. Конфигурация выполняется только в госте. Один idempotencyKey с теми же аргументами возвращает прежнее задание в течение срока хранения.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `topology` | да | объект { version, timeoutSec, nodes, links, checks } |  |
+| `topology.version` | да | `netlab-1` |  |
+| `topology.timeoutSec` | да | целое 1–600 |  |
+| `topology.nodes` | да | массив до 3: объект { id, image, memoryMiB, vcpus, config } |  |
+| `topology.nodes[].id` | да | строка до 24 знаков `^[a-z][a-z0-9-]{0,23}$` |  |
+| `topology.nodes[].image` | да | строка до 120 знаков |  |
+| `topology.nodes[].memoryMiB` | да | целое 128–5120 |  |
+| `topology.nodes[].vcpus` | да | целое 1–4 |  |
+| `topology.nodes[].config` | да | строка до 64 К знаков |  |
+| `topology.links` | да | массив до 6: объект { endpoints } |  |
+| `topology.links[].endpoints` | да | массив до 2: строка до 30 знаков `^[a-z][a-z0-9-]{0,23}:eth[0-3]$` |  |
+| `topology.checks` | да | массив до 32: объект { node, type, command, timeoutSec } или объект { node, type, destination, count, timeoutSec } |  |
+| `idempotencyKey` | да | строка `^[A-Za-z0-9_-]{8,80}$` | уникальный ключ запуска; повтор с тем же входом не создаёт ВМ |
+| `project` |  | строка | проект Spiridus: slug/id |
 
 ## Долгие сеансы
 
@@ -1009,7 +1053,10 @@ FreeCAD: Python → тела, параметры, STL/STEP/FCStd и block. Бе�
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
-| `script` | да | строка до 256 К знаков | сценарий на Python для FreeCAD |
+| `script` |  | строка до 256 К знаков | старое имя code |
+| `code` |  | строка до 256 К знаков | Python; блок freecad-script |
+| `model` |  | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | входной FCStd до 32 МиБ |
+| `params` |  | объект {  } | ячейки Spreadsheet |
 | `exports` |  | массив до 3: `stl`, `step`, `fcstd` | что выгрузить; по умолчанию все три |
 | `deflection` |  | число 0.001–10 | точность сетки STL, мм (по умолчанию 0.1) |
 | `max_triangles` |  | целое 1000–250000 | предел треугольников STL; справка freecad |
@@ -1063,12 +1110,14 @@ FreeCAD: дерево объектов, свойства, объёмы, габа
 
 ### `cad_view` — Вид FreeCAD
 
-FreeCAD: проекция top/front/right в SVG.
+FreeCAD: ракурсы, камера, разрез; SVG рёбер/затенённый PNG, до 12 видов с кешем. Параметры — render_block_docs freecad.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
 | `session` | да | строка `^[a-f0-9]{24}$` |  |
-| `view` |  | `top`, `front`, `right` | По умолчанию: "top". |
+| `view` |  | `top`, `bottom`, `front`, `back`, `right`, `left`, `iso`, `drawing` |  |
+| `options` |  | объект {  } |  |
+| `views` |  | массив до 12: объект {  } |  |
 | `project` |  | строка |  |
 
 ### `cad_session_save` — Сохранить FreeCAD

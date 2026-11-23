@@ -46,6 +46,7 @@
 | [36-lab13-simulink.md](36-lab13-simulink.md) | Лабораторная № 13 в Spiridus: П-регулятор в Simulink и на Arduino |
 | [37-qet.md](37-qet.md) | QElectroTech: схемы и символы |
 | [38-vega.md](38-vega.md) | Vega и Vega-Lite: графики по данным |
+| [39-fpga.md](39-fpga.md) | FPGA: схемы, ресурсы, осциллограммы |
 | [40-quantum.md](40-quantum.md) | Квантовые схемы |
 | [41-quantum-threat.md](41-quantum-threat.md) | Почему квантовый компьютер угрожает обычному шифрованию |
 | [42-touch.md](42-touch.md) | Телефон и планшет: модели пальцем и наклоном |

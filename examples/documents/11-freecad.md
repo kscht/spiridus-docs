@@ -61,6 +61,57 @@ assert body.isValid()
 Part.show(body, "Flange")
 ```
 
+## Фланец с изменяемыми параметрами
+
+Этот сценарий передайте в `cad_run`: helper `param(name, value, *, min=None, max=None, step=None, note="")`
+создаёт ячейки `Params` с псевдонимами и возвращает ссылки для `setExpression`.
+Повторное имя обновляет ячейку, пояснение и диапазон. Диск Ø60 × 6 мм имеет отверстие
+под вал Ø12 и четыре крепёжных отверстия Ø6 на окружности Ø46.
+
+```python
+import FreeCAD as App
+
+doc = App.newDocument("Flange")
+radius = param("radius", "30 mm", note="наружный радиус")
+thickness = param("thickness", "6 mm", note="толщина фланца")
+bore = param("bore", "6 mm", note="радиус отверстия под вал")
+bolt = param("bolt", "3 mm", note="радиус крепёжных отверстий")
+pitch = param("pitch", "23 mm", note="радиус окружности крепежа")
+
+disk = doc.addObject("Part::Cylinder", "Disk")
+disk.setExpression("Radius", radius)
+disk.setExpression("Height", thickness)
+result = disk
+# Центральное отверстие и четыре крепёжных: координаты тоже зависят от Params.
+for name, r, x, y in [
+    ("Bore", bore, "0 mm", "0 mm"),
+    ("East", bolt, pitch, "0 mm"),
+    ("West", bolt, "-" + pitch, "0 mm"),
+    ("North", bolt, "0 mm", pitch),
+    ("South", bolt, "0 mm", "-" + pitch),
+]:
+    hole = doc.addObject("Part::Cylinder", name)
+    hole.setExpression("Radius", r)
+    hole.setExpression("Height", thickness + " + 2 mm")
+    hole.Placement.Base.z = -1
+    hole.setExpression(".Placement.Base.x", x)
+    hole.setExpression(".Placement.Base.y", y)
+    cut = doc.addObject("Part::Cut", "Cut" + name)
+    cut.Base = result
+    cut.Tool = hole
+    result = cut
+
+doc.recompute()
+assert result.Shape.isValid()
+```
+
+В документ вставьте готовый `block` из ответа `cad_run`: в нём будут поля параметров.
+`cad_recompute` с `model` из того же ответа и `params: {"thickness": "8 mm"}` пересчитает
+дерево FreeCAD без повторного запуска сценария. Выражения сохраняют связи размеров с ячейками.
+Для чтения текущего значения: `doc.recompute()`, затем `doc.getObject("Params").thickness`.
+`getContents("B2")` может вернуть `"=6 mm"`: это исходная запись, не готовый аргумент
+для `App.Units.Quantity()`. Полное описание helper — в справке `render_block_docs freecad`.
+
 ## Цилиндр с пазом
 
 Самый первый результат `cad_run`: цилиндр R10 × 30 минус брусок 8 × 8 × 40.
@@ -76,3 +127,35 @@ artifact:08e4d5eeee8e3c5d/model.stl
 ```stl
 file: artifact:bb67740fd6a361c6/model.stl
 ```
+
+## Доработка модели сценарием FreeCAD
+
+Пример нового языка до первого расчёта: редактор и переносимый макрос доступны сразу,
+готовую модель добавляет автор после `cad_run`. Страница сама Python не исполняет.
+
+```freecad-script
+# build: freecad-1.1.4-script-r1
+box = App.ActiveDocument.addObject("Part::Box", "Box")
+box.Length = 20
+box.Width = 10
+box.Height = 5
+print("Первый шаг:", box.Name)
+```
+
+Для первого шага передайте этот Python как `code` в `cad_run`; вставьте возвращённый
+`block` с сохранённым результатом. Для второго вызовите `cad_run` с `model`, равным
+`artifact:<id первого шага>/model.FCStd`, той же сборкой и кодом:
+
+```text
+box = App.ActiveDocument.getObject("Box")
+box.Height = 12
+print("Второй шаг:", box.Height)
+```
+
+Первый результат — 20×10×5 мм, объём 1000 мм³; второй — 20×10×12 мм, объём 2400 мм³.
+Второй возвращённый `freecad-script` хранит входной FCStd отдельно от результата.
+Вместо первого результата можно передать свой FCStd из `files_upload` (до 32 МиБ).
+Скачайте `macro.FCMacro` и проверьте его на исходном документе настольного FreeCAD.
+
+Правка кода читателем на `/p/` доступна только при разрешении установки. Готовый
+результат читается без расчёта; проба приватная и не изменяет статью.

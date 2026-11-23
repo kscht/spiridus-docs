@@ -16,6 +16,7 @@
 | `digitaljs` | `result` | — | `circuit.json` |
 | `font` | `file`, `compare` | `file`, `compare` | `font.ttf` |
 | `freecad` | `result`, `model` | `model` | `model.stl` |
+| `freecad-script` | `result`, `model` | `model` | `model.stl` |
 | `hdl` | `result` | — | `schematic.svg` |
 | `hlsl` | `result` | — | `shader.glsl` |
 | `lean` | `result` | — | `result.json` |
@@ -52,6 +53,7 @@ ComfyUI допускает сохранённый результат, но **п�
 | `freecad` | `freecad-1.1.4-mechanical-r2` | `stable` | Точка сохранения; иначе проигрывание шагов |
 | `freecad` | `freecad-1.1.4-fem-elmer-26.2.1-batch-r2` | `stable` | Точка сохранения; иначе проигрывание шагов |
 | `freecad` | `freecad-1.1.4-apt-r2` | `next` | Точка сохранения; иначе проигрывание шагов |
+| `freecad` | `freecad-1.1.4-script-r1` | `next` | Точка сохранения; иначе проигрывание шагов |
 | `lean` | `lean-4.34.0-widgets` | `default` | Проигрывание шагов |
 | `modelica` | `openmodelica-1.27.1-session` | `next` | Точка сохранения; иначе проигрывание шагов |
 | `qet` | `qelectrotech-0.200.1-dev-f4dcbcc-kernel` | `default` | Полная папка точки сохранения |

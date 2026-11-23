@@ -1,0 +1,25 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Spiridus",
+  "description": "Совместная работа людей и LLM над Markdown-документами с наглядными блоками, проектами и инструментами через MCP и REST API.",
+  "folders": [],
+  "excludeFolders": [
+    "examples/documents"
+  ],
+  "excludeFiles": [
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "context7.json",
+    "release-manifest.json",
+    "check.sh",
+    "mcp.sh",
+    "spiridus.py"
+  ],
+  "rules": [
+    "Версию снимка определяют RELEASE.md и release-manifest.json: releaseId, sourceCommit и будущие возможности. Наличие инструмента в public-catalog.md не подтверждает его доступность в production.",
+    "Индекс Context7 может отставать. Точный источник — подтверждённый выпуск; сверяйте его с https://agents.spiridus.ru/, когда сайт доступен. Не считайте будущие возможности включёнными.",
+    "Полные аргументы читайте в arguments.md, назначение и права — в tools.md и руководствах. Для блоков читайте blocks/; проверяйте Markdown через render_check перед публикацией."
+  ],
+  "previousVersions": []
+}

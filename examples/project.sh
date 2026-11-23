@@ -18,7 +18,7 @@ _, _, project, article, file, email = sys.argv
 s = Spiridus()
 try:
     tree = s.call("project_read", project=project, op="tree")
-    saved = s.call("project_write", project=project, base=tree["commit"],
+    saved = s.call("project_write", project=project, base=tree["commit"], op="put",
                    files=[{"path": article, "content": pathlib.Path(file).read_text(encoding="utf-8")}])
     print("Без изменений" if saved.get("unchanged") else "Сохранено", saved["url"])
     checked = s.call("render_check", project=project, path=article, shots="none",
