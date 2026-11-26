@@ -11,6 +11,7 @@
 
 | Язык | Поля результата | Входы, где допустима временная ссылка | Главный файл |
 |---|---|---|---|
+| `blender-video` | `result` | — | `poster.png` |
 | `bpmn` | `result` | — | `snapshot.json` |
 | `comfy` | `result` | — | `image.png` |
 | `digitaljs` | `result` | — | `circuit.json` |
@@ -19,9 +20,11 @@
 | `freecad-script` | `result`, `model` | `model` | `model.stl` |
 | `hdl` | `result` | — | `schematic.svg` |
 | `hlsl` | `result` | — | `shader.glsl` |
+| `labels` | `result` | — | `page-1.svg` |
 | `lean` | `result` | — | `result.json` |
 | `modelica` | `result` | — | `result.csv` |
 | `plantuml` | `result` | — | `diagram.svg` |
+| `playbook` | `result` | — | `run.json` |
 | `qet` | `result` | `JSON: project` | `folio-1.svg` |
 | `qiskit` | `result` | — | `circuit.svg` |
 | `slang` | `result` | — | `shader.glsl` |

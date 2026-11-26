@@ -35,7 +35,7 @@ Authorization: Bearer sp_...
 | `GET /api/v1/origins` · `POST` · `DELETE` `{ "origin": … }` | сайты, с которых ваши страницы зовут API из браузера |
 | `GET /api/v1/projects` | свои проекты с ролями, ожидающие приглашения и передачи владения |
 | `GET /api/v1/projects/<slug>` · `…/articles/<путь>` | дерево и статья текущей головы `main` (ссылки статьи на ресурсы — на `files/`) |
-| `GET /api/v1/projects/<slug>/files/<путь>` | исходник `.md` — 200 `text/markdown`; ресурс — 302 на подписанную ссылку (до 15 минут) |
+| `GET /api/v1/projects/<slug>/files/<путь>` | исходник `.md` — 200 `text/markdown`; ресурс — 302 на подписанную ссылку (до 15 минут); картинка со сценой Excalidraw/draw.io — 200 с очищенной копией, `?info=1` — пометка сцены (JSON), `?source=1` — исходник (editor и выше) |
 | `GET /api/v1/openapi.json` | описание API; без ключа |
 | `GET /api/v1/openapi-chat.json` | то же для чатов: только инструменты модели; `?tools=a,b` — свой набор |
 

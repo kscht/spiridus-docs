@@ -12,6 +12,7 @@
 | [`abc`](abc.md) | abc — ноты |
 | [`argdown`](argdown.md) | argdown — карта аргументации |
 | [`base`](base.md) | Представления статей и задач (base) |
+| [`blender-video`](blender-video.md) | Ролик Blender в документе |
 | [`bpmn`](bpmn.md) | bpmn — процессы BPMN 2.0 |
 | [`comfy`](comfy.md) | Изображения ComfyUI |
 | [`comfy-workflow`](comfy-workflow.md) | Определение ComfyUI workflow |
@@ -28,6 +29,7 @@
 | [`glsl`](glsl.md) | glsl — шейдер GLSL ES 3.00 |
 | [`hdl`](hdl.md) | hdl — Verilog, SystemVerilog, VHDL со схемой и ресурсами |
 | [`hlsl`](hlsl.md) | HLSL и Slang — пиксельные шейдеры |
+| [`labels`](labels.md) | labels — листы этикеток A4 |
 | [`lean`](lean.md) | Lean 4: доказательства с проверкой |
 | [`legalruleml`](legalruleml.md) | Нормы права — LegalRuleML 1.0 |
 | [`mermaid`](mermaid.md) | mermaid — схемы Mermaid |
@@ -36,6 +38,7 @@
 | [`netlab`](netlab.md) | Сетевая лабораторная |
 | [`openscad`](openscad.md) | openscad — 3D-модель OpenSCAD |
 | [`plantuml`](plantuml.md) | plantuml — схемы PlantUML |
+| [`playbook`](playbook.md) | playbook — плейбук: явный запуск читающих шагов (YAML v1) |
 | [`propis`](propis.md) | propis — пропись |
 | [`python`](python.md) | python — код на Python с запуском |
 | [`qasm`](qasm.md) | qasm — квантовая схема на OpenQASM |
