@@ -23,7 +23,7 @@
 | [`dot`](dot.md) | dot — графы Graphviz |
 | [`echarts`](echarts.md) | echarts — диаграммы Apache ECharts |
 | [`font`](font.md) | font — шрифт в документе |
-| [`form`](form.md) | form — анкеты, проверочные вопросы и учебные задания |
+| [`form`](form.md) | form — анкеты, вопросы с проверкой и сбор файлов |
 | [`freecad`](freecad.md) | freecad — модель FreeCAD с параметрами |
 | [`freecad-script`](freecad-script.md) | freecad-script — Python FreeCAD на открытой модели |
 | [`glsl`](glsl.md) | glsl — шейдер GLSL ES 3.00 |
@@ -32,6 +32,7 @@
 | [`labels`](labels.md) | labels — листы этикеток A4 |
 | [`lean`](lean.md) | Lean 4: доказательства с проверкой |
 | [`legalruleml`](legalruleml.md) | Нормы права — LegalRuleML 1.0 |
+| [`lesson-video`](lesson-video.md) | lesson-video — сеанс GUI и сохранённый снимок |
 | [`mermaid`](mermaid.md) | mermaid — схемы Mermaid |
 | [`modelica`](modelica.md) | modelica — модель Modelica и графики расчёта |
 | [`mol3d`](mol3d.md) | mol3d — молекула в 3D |
@@ -39,12 +40,14 @@
 | [`openscad`](openscad.md) | openscad — 3D-модель OpenSCAD |
 | [`plantuml`](plantuml.md) | plantuml — схемы PlantUML |
 | [`playbook`](playbook.md) | playbook — плейбук: явный запуск читающих шагов (YAML v1) |
+| [`pronunciation`](pronunciation.md) | pronunciation — ожидаемое произношение: ударения и IPA |
 | [`propis`](propis.md) | propis — пропись |
 | [`python`](python.md) | python — код на Python с запуском |
 | [`qasm`](qasm.md) | qasm — квантовая схема на OpenQASM |
 | [`qet`](qet.md) | qet — электрические схемы и символы QElectroTech |
 | [`qiskit`](qiskit.md) | qiskit — квантовая схема: Qiskit и ZX-исчисление |
 | [`razbor`](razbor.md) | razbor — разбор слова и предложения |
+| [`recipe`](recipe.md) | recipe — домашний рецепт YAML v1 |
 | [`slang`](slang.md) | HLSL и Slang — пиксельные шейдеры |
 | [`smiles`](smiles.md) | smiles — структурные формулы и схемы реакций |
 | [`stl`](stl.md) | stl — 3D-модель STL |
@@ -54,6 +57,7 @@
 | [`tabulator`](tabulator.md) | tabulator — интерактивная таблица Tabulator |
 | [`terminal`](terminal.md) | Терминал |
 | [`tikz`](tikz.md) | tikz — рисунки на TeX |
+| [`topology`](topology.md) | topology — топология лаборатории clab/netlab |
 | [`tts`](tts.md) | tts — сохранённая синтезированная речь |
 | [`vcd`](vcd.md) | vcd — осциллограммы симуляции |
 | [`vega`](vega.md) | vega — диаграммы Vega |

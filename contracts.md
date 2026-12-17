@@ -16,20 +16,23 @@
 | `comfy` | `result` | — | `image.png` |
 | `digitaljs` | `result` | — | `circuit.json` |
 | `font` | `file`, `compare` | `file`, `compare` | `font.ttf` |
-| `freecad` | `result`, `model` | `model` | `model.stl` |
+| `freecad` | `result`, `precomputed`, `model` | `model` | `model.stl` |
 | `freecad-script` | `result`, `model` | `model` | `model.stl` |
 | `hdl` | `result` | — | `schematic.svg` |
 | `hlsl` | `result` | — | `shader.glsl` |
 | `labels` | `result` | — | `page-1.svg` |
 | `lean` | `result` | — | `result.json` |
-| `modelica` | `result` | — | `result.csv` |
+| `lesson-video` | `result` | — | `checkpoint.json` |
+| `modelica` | `result`, `precomputed` | — | `result.csv` |
 | `plantuml` | `result` | — | `diagram.svg` |
 | `playbook` | `result` | — | `run.json` |
 | `qet` | `result` | `JSON: project` | `folio-1.svg` |
 | `qiskit` | `result` | — | `circuit.svg` |
+| `recipe` | `result`, `input` | `input` | `recipe.json` |
 | `slang` | `result` | — | `shader.glsl` |
 | `stl` | `file`; первая строка | `file`, первая строка | `model.stl` |
 | `structurizr` | `result` | — | `view.svg` |
+| `topology` | `source`, `layout` | — | `lab.clab.yml` |
 | `tts` | `result` | — | `phrases.json` |
 | `vcd` | `result`, `file`; первая строка | — | `wave.vcd` |
 

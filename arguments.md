@@ -58,6 +58,7 @@
 | `project` | да | строка до 80 знаков | slug или id проекта (p-…) |
 | `sourceId` |  | строка до 80 знаков | id из source_catalog; без него — сам проект |
 | `operation` |  | строка до 48 знаков |  |
+| `snapshotId` |  | строка `^ss-[a-f0-9]{64}$` |  |
 
 ### `source_browse` — Обзор источника
 
@@ -128,7 +129,7 @@ ProjectSource citationRef — фрагмент поиска головы; source
 
 ### `source_query` — Запрос к источнику
 
-Тот же запрос, что project_datasource execute: operation с params — reader+, прямой query — owner/admin. Ответ untrusted.
+Именованная operation с params — reader+; сохранённое зеркало CVE — через проверенный брокер на точном snapshotId, до 100 строк/256 КиБ. Прямой query — только файловому пилоту, owner/admin. Ответ untrusted.
 
 **Условная доступность: оператор включил API источников и модель Source, выпуск проектов наступил. Группа пока недоступна из Code Mode.**
 
@@ -139,6 +140,7 @@ ProjectSource citationRef — фрагмент поиска головы; source
 | `operation` |  | строка до 48 знаков |  |
 | `query` |  | строка до 16 К знаков или объект |  |
 | `params` |  | объект |  |
+| `snapshotId` |  | строка `^ss-[a-f0-9]{64}$` |  |
 
 ### `source_snapshot` — Снимок источника
 
@@ -253,11 +255,15 @@ status — свежесть кеша; warm — прогрев проверенн
 
 ### `projects` — Мои проекты
 
-Проекты, где вы участник (с ролью), ваши ожидающие приглашения и предложения передать вам владение. action: "create" со slug (латиница, цифры, дефис; неизменен) и title создаёт проект — нужно право создавать проекты от владельца системы. Только по явной просьбе пользователя: visibility public с access all/link (или private) сразу записывает корневой .spiridus.yml, как project_publish visibility; это разрешение публиковать, а не публикация — статьи выходят наружу только после project_publish plan/publish. Без visibility проект приватный. Работа внутри проекта — пресет /mcp/p/projects: project_read, project_write и другие.
+Проекты, где вы участник (с ролью), ваши ожидающие приглашения и предложения передать вам владение. action: "create" со slug (латиница, цифры, дефис; неизменен) и title создаёт проект — нужно право создавать проекты от владельца системы. Только по явной просьбе пользователя: visibility public с access all/link (или private) сразу записывает корневой .spiridus.yml, как project_publish visibility; это разрешение публиковать, а не публикация — статьи выходят наружу только после project_publish plan/publish. Без visibility проект приватный. shared — чужие ресурсы по метке public (ref project:<slug>/<путь>); фильтры kind, query (в пути), source (slug); cursor. Работа внутри проекта — пресет /mcp/p/projects: project_read, project_write и другие.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
-| `action` |  | `list`, `create` | list — по умолчанию; create — новый проект |
+| `action` |  | `list`, `create`, `shared` | list — по умолчанию; create — новый проект |
+| `kind` |  | `model`, `image`, `audio`, `video`, `other` |  |
+| `query` |  | строка до 200 знаков |  |
+| `source` |  | строка до 80 знаков |  |
+| `cursor` |  | строка до 1000 знаков |  |
 | `slug` |  | строка до 80 знаков | для create: адрес проекта, a-z0-9 и дефис, неизменен |
 | `title` |  | строка до 200 знаков | для create: заголовок, его можно переименовать |
 | `visibility` |  | `private`, `public` | для create: видимость корня; по умолчанию приватно без файла настройки |
@@ -373,12 +379,12 @@ CriticMarkup: list, accept/reject одного (start/end/raw), accept-all/rejec
 
 ### `project_publish` — Публичный сайт проекта
 
-За PROJECT_THEMES_ENABLED: theme-status — коммит темы и behind; theme-publish с base, generation из theme-status и необязательным version явно закрепляет публичную тему; theme-unpublish с base/generation возвращает встроенную. Правки JSON и публикация статей тему не обновляют. Только admin/owner по просьбе пользователя, за PUBLIC_SITES_ENABLED. status: явная настройка, effective с source, policyCommit, опубликованные версии/behind и состояния ссылок без секретов. path — статья, folder — папка без завершающего /; пустая строка — корень. visibility с точным base: inherit/private либо public с access all/link; меняет YAML, но не публикует. Перед public прочитайте warnings, подтвердите видимый путь в confirmPath. plan с base и operation publish|unpublish возвращает полный состав, ресурсы, исключения, предупреждения и id. После проверки передайте id в plan действия publish/update/unpublish с теми же base и path/folder. Демо: status → visibility (public, link) → plan (base из ответа) → publish (id) → rotate (source "/") — ссылка. publish-all — то же одним вызовом, только link, confirmPath обязателен (корень — slug); явная пометка all в узле — отказ, для неё обычная цепочка. update включает новые разрешённые статьи папки; версии снаружи поддерева сохраняются. Снятие не меняет YAML. settings меняет только name; адрес — https://<name>.<domain>. domain — один из status.domains; старый адрес 90 дней редиректит до rotate/revoke или снятия. rotate/revoke требуют source и generation из status; expires — будущая ISO-дата/null; новая ссылка возвращается один раз. Каждая явная public+link имеет свою область; корневой токен не открывает соседние. Прежние сайты требуют отдельной миграции, здесь она не запускается. Встраивания закрыты. share/unshare требуют PROJECTS_SHARED=1 и сохраняют отдельные метки ресурсов 0074; status возвращает shared/sharing. Новый манифест сохраняет метки между публикациями. Без выключенного по умолчанию SHARED_RESOURCE_CASCADE внешняя выдача закрыта; в пилоте план закрепляет полный состав точных опубликованных all-версий источника, отзыв синхронно закрывает зависимый сайт. inheritance с path и allowed:true/false управляет отдельным разрешением «наследуемо»; public его не заменяет. Снятие разрешения прекращает новые резервы, ранее выданные сохраняются до erase. status.keepPermissions показывает явные разрешения.
+Выпуски: издание — назначение, состав статей и цели html/pdf/docx; выпуск — неизменяемый снимок, адрес /~editions/<edition>/<release>/<set-N>/<файл> на сайте. edition-plan: edition (латиница, a-z0-9-), title, language, paths (опубликованные статьи с доступом all), targets; pdf/docx — скачиваемые копии, нужен download:true (прочитайте warning); preview:true — предпросмотр без адреса. Возвращает id. edition-prepare: те же поля, plan — id из edition-plan, confirmPath "/~editions/<edition>"; запускает задание (job_status), по успеху выпуск сам становится последним (latest). edition-status: без edition — издания и выпуски, с edition (и release) — карточка, потери и адреса. edition-install: release и confirmPath — снова сделать собранный выпуск последним. edition-revoke: edition и confirmPath, release — один выпуск, без release — всё издание; адреса сразу отвечают 404, уже скачанные файлы не удаляются. Цепочка: edition-plan → edition-prepare → job_status → edition-status. За PROJECT_THEMES_ENABLED: theme-status — коммит темы и behind; theme-publish с base, generation из theme-status и необязательным version явно закрепляет публичную тему; theme-unpublish с base/generation возвращает встроенную. Правки JSON и публикация статей тему не обновляют. Только admin/owner по просьбе пользователя, за PUBLIC_SITES_ENABLED. status: явная настройка, effective с source, policyCommit, опубликованные версии/behind и состояния ссылок без секретов. path — статья, folder — папка без завершающего /; пустая строка — корень. visibility с точным base: inherit/private либо public с access all/link; меняет YAML, но не публикует. Перед public прочитайте warnings, подтвердите видимый путь в confirmPath. plan с base и operation publish|unpublish возвращает полный состав, ресурсы, исключения, предупреждения и id. После проверки передайте id в plan действия publish/update/unpublish с теми же base и path/folder. Демо: status → visibility (public, link) → plan (base из ответа) → publish (id) → rotate (source "/") — ссылка. publish-all — то же одним вызовом, только link, confirmPath обязателен (корень — slug); явная пометка all в узле — отказ, для неё обычная цепочка. update включает новые разрешённые статьи папки; версии снаружи поддерева сохраняются. Снятие не меняет YAML. settings меняет только name; адрес — https://<name>.<domain>. domain — один из status.domains; старый адрес 90 дней редиректит до rotate/revoke или снятия. rotate/revoke требуют source и generation из status; expires — будущая ISO-дата/null; новая ссылка возвращается один раз. Каждая явная public+link имеет свою область; корневой токен не открывает соседние. Прежние сайты требуют отдельной миграции, здесь она не запускается. Встраивания закрыты. share/unshare требуют PROJECTS_SHARED=1 и сохраняют отдельные метки ресурсов 0074; status возвращает shared/sharing. Новый манифест сохраняет метки между публикациями. Без выключенного по умолчанию SHARED_RESOURCE_CASCADE внешняя выдача закрыта; в пилоте план закрепляет полный состав точных опубликованных all-версий источника, отзыв синхронно закрывает зависимый сайт. inheritance с path и allowed:true/false управляет отдельным разрешением «наследуемо»; public его не заменяет. Снятие разрешения прекращает новые резервы, ранее выданные сохраняются до erase. status.keepPermissions показывает явные разрешения.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
 | `project` | да | строка до 80 знаков | slug или id проекта (p-…) |
-| `action` | да | `visibility`, `plan`, `publish`, `publish-all`, `update`, `unpublish`, `settings`, `domain`, `rotate`, `revoke`, `status`, `share`, `unshare`, `inheritance`, `theme-status`, `theme-publish`, `theme-unpublish` | share/unshare доступны при PROJECTS_SHARED=1 |
+| `action` | да | `visibility`, `plan`, `publish`, `publish-all`, `update`, `unpublish`, `settings`, `domain`, `rotate`, `revoke`, `status`, `share`, `unshare`, `inheritance`, `theme-status`, `theme-publish`, `theme-unpublish`, `edition-plan`, `edition-prepare`, `edition-status`, `edition-install`, `edition-revoke` | share/unshare доступны при PROJECTS_SHARED=1 |
 | `path` |  | строка до 500 знаков | путь ≤500 байт UTF-8; сегмент ≤255; NFKC; латиница/кириллица, цифры, пробел, ._- |
 | `folder` |  | строка до 500 знаков | Вместо path; пустая строка — корень |
 | `base` |  | строка `^(?:[a-f0-9]{40}\|[a-f0-9]{64})$` или `null` |  |
@@ -394,6 +400,15 @@ CriticMarkup: list, accept/reject одного (start/end/raw), accept-all/rejec
 | `domain` |  | строка до 253 знаков |  |
 | `allowed` |  | `true` / `false` | inheritance: разрешить наследование новых версий; ранее выданные резервы сохраняются |
 | `expires` |  | строка до 32 знаков или `null` |  |
+| `edition` |  | строка `^[a-z][a-z0-9-]{0,63}$` | edition-*: имя издания |
+| `title` |  | строка до 300 знаков | edition-plan/prepare: заголовок издания |
+| `language` |  | строка до 35 знаков | edition-plan/prepare: язык, например ru |
+| `paths` |  | массив до 5000: строка до 500 знаков | edition-plan/prepare: статьи издания по порядку |
+| `targets` |  | массив до 3: `html`, `pdf`, `docx` | edition-plan/prepare: цели выпуска html/pdf/docx |
+| `choices` |  | объект | edition-plan/prepare: статья → блок → форма |
+| `preview` |  | `true` / `false` | edition-plan/prepare: предпросмотр без публичного адреса |
+| `download` |  | `true` / `false` | edition-plan/prepare: разрешить скачиваемые pdf/docx |
+| `release` |  | строка `^release-[a-f0-9]{32}$` | edition-status/install/revoke: выпуск |
 
 ### `project_datasource` — Источники данных проекта
 
@@ -422,7 +437,7 @@ SQLite и JSONL(.gz/.zst), REST за отдельным флагом. connect/cr
 
 ### `project_write` — Записать в проект
 
-Общие ресурсы project:<slug>/<путь> в ссылках и полях блоков закрепляются при вставке в @sha256; @commit выбирает версию и нормализуется в sha256. ?update=auto следует последней версии. Нужна действующая метка public источника; отзыв и стирание закрывают обе формы. keep=1 запрашивает сохранение выданной версии при явном public и разрешении «наследуемо»; pin подтверждается при вставке, auto до выдачи. Обычный отзыв сохраняет резерв приватно у цели; erase закрывает его. Темы spiridus/theme.json и spiridus/theme.public.json в корне или папке: put с content (JSON), read — текст; copy/move/restore/delete по тем же путям, без base64/ref. convert-theme с paths и base явно преобразует прежние ресурсы после чтения и проверки их байтов. Вся пачка проверяется атомарно, темы не статьи. Шина файлов: move с moves [{from,to}], delete с paths и skipUsed, restore с paths и version возвращают весь пакет одним коммитом со строгим base; undo — новая обратная операция. put принимает несколько ресурсов base64/ref одним коммитом. Один коммит в main проекта. Если все файлы совпадают, коммита нет: unchanged: true, commit и base — текущая голова. base — commit из project_read (null — пустой проект); после base изменились пути записи или исчезли цели ссылок статьи — 409: error содержит commit (текущая голова), base, reason и paths; project_read — перечитайте дерево и статьи, сравните с версией base, перенесите свою правку с сохранением чужой и повторите с новым base. Только замена base затирает чужой текст; автоматического слияния одной статьи нет. op: "put" и files: [{path, content}] — поля верхнего уровня аргументов рядом с project и base, не объект put: {files: […]}. Пример: {project: "atlas", base: null, op: "put", files: [{path: "Начало.md", content: "# Начало"}]} (base: null — только для пустого проекта). Создать или заменить статьи .md (в объявленных ссылочных полях блоков ссылки artifact:/private:/artifacts материализуются в новый каталог; вне полей запрещены; blob: запрещён); ресурс (не .md, до 12 000 000 байт) — один файл {path, base64} или {path, ref: свой "upload:…", "artifact:…" из files_publish или "private:…" расчёта с этим проектом}, в статье — относительная ссылка ![]\(media/x.png); "move" — from → to (у набора укажите весь каталог; ссылки статей на этот путь шлюз правит сам, у статьи — и её ссылки от нового места); "restore" — paths статей из version вместе с необходимыми наборами; "delete" — ресурс paths[0] (на него не должны ссылаться статьи); "copy" — ресурс from из проекта source (по умолчанию этот) и version в to. Ответ: url (для пакета — корень проекта), urls по путям; put — warnings о пропавших якорях и смене цели, сгруппированные по фрагменту. Сообщение и автора коммита задаёт шлюз. Наборы blender-video/bpmn/comfy/digitaljs/font/freecad/freecad-script/hdl/hlsl/slang/labels/lean/modelica/plantuml/playbook/qet/qiskit/stl/structurizr/tts/vcd: передайте готовый блок от инструмента с project в put — результат этого проекта материализуется в новый каталог, ссылочные поля станут относительными путями. FreeCAD model:, STL file: и font file:/compare: — входы; собственные upload: разрешены только в объявленных входах. Публичные fonts: не копируются. HDL и DigitalJS одного синтеза — общий набор; отдельные файлы набора не меняются. Для остальных нотаций: в статье проекта блок с result: пока не работает. Сохраните SVG/PNG ресурсом через project_write {path, ref: "private:…"} и вставьте обычной Markdown-картинкой ![]\(media/…svg). Инструменты песочниц вызывайте с project (editor и выше): без него результаты публичны. private: — промежуточный результат, в тексте статьи он не поддерживается. Живая схема и сверка исходника при замене картинкой не сохраняются; VCD/STL можно вставить текстом в пределах формата и размера статьи. В статье с блоком результата оставшаяся upload: вне объявленных входных полей также запрещена; обычные статьи с примерами upload: сохраняются. Не публикуйте закрытые результаты через files_publish.
+Общие ресурсы project:<slug>/<путь> в ссылках и полях блоков закрепляются при вставке в @sha256; @commit выбирает версию и нормализуется в sha256. ?update=auto следует последней версии. Нужна действующая метка public источника; отзыв и стирание закрывают обе формы. keep=1 запрашивает сохранение выданной версии при явном public и разрешении «наследуемо»; pin подтверждается при вставке, auto до выдачи. Обычный отзыв сохраняет резерв приватно у цели; erase закрывает его. Темы spiridus/theme.json и spiridus/theme.public.json в корне или папке: put с content (JSON), read — текст; copy/move/restore/delete по тем же путям, без base64/ref. convert-theme с paths и base явно преобразует прежние ресурсы после чтения и проверки их байтов. Вся пачка проверяется атомарно, темы не статьи. Шина файлов: move с moves [{from,to}], delete с paths и skipUsed, restore с paths и version возвращают весь пакет одним коммитом со строгим base; undo — новая обратная операция. put принимает несколько ресурсов base64/ref одним коммитом. Один коммит в main проекта. Если все файлы совпадают, коммита нет: unchanged: true, commit и base — текущая голова. base — commit из project_read (null — пустой проект); после base изменились пути записи или исчезли цели ссылок статьи — 409: error содержит commit (текущая голова), base, reason и paths; project_read — перечитайте дерево и статьи, сравните с версией base, перенесите свою правку с сохранением чужой и повторите с новым base. Только замена base затирает чужой текст; автоматического слияния одной статьи нет. op: "put" и files: [{path, content}] — поля верхнего уровня аргументов рядом с project и base, не объект put: {files: […]}. Пример: {project: "atlas", base: null, op: "put", files: [{path: "Начало.md", content: "# Начало"}]} (base: null — только для пустого проекта). Создать или заменить статьи .md (в объявленных ссылочных полях блоков ссылки artifact:/private:/artifacts материализуются в новый каталог; вне полей запрещены; blob: запрещён); ресурс (не .md, до 12 000 000 байт) — один файл {path, base64} или {path, ref: свой "upload:…", "artifact:…" из files_publish или "private:…" расчёта с этим проектом}, в статье — относительная ссылка ![]\(media/x.png); "move" — from → to (у набора укажите весь каталог; ссылки статей на этот путь шлюз правит сам, у статьи — и её ссылки от нового места); "restore" — paths статей из version вместе с необходимыми наборами; "delete" — ресурс paths[0] (на него не должны ссылаться статьи); "copy" — ресурс from из проекта source (по умолчанию этот) и version в to. Ответ: url (для пакета — корень проекта), urls по путям; put — warnings о пропавших якорях и смене цели, сгруппированные по фрагменту. Сообщение и автора коммита задаёт шлюз. Наборы blender-video/bpmn/comfy/digitaljs/font/freecad/freecad-script/hdl/hlsl/slang/labels/lean/lesson-video/modelica/plantuml/playbook/qet/qiskit/recipe/stl/structurizr/topology/tts/vcd: передайте готовый блок от инструмента с project в put — результат этого проекта материализуется в новый каталог, ссылочные поля станут относительными путями. FreeCAD model:, STL file: и font file:/compare: — входы; собственные upload: разрешены только в объявленных входах. Публичные fonts: не копируются. HDL и DigitalJS одного синтеза — общий набор; отдельные файлы набора не меняются. Для остальных нотаций: в статье проекта блок с result: пока не работает. Сохраните SVG/PNG ресурсом через project_write {path, ref: "private:…"} и вставьте обычной Markdown-картинкой ![]\(media/…svg). Инструменты песочниц вызывайте с project (editor и выше): без него результаты публичны. private: — промежуточный результат, в тексте статьи он не поддерживается. Живая схема и сверка исходника при замене картинкой не сохраняются; VCD/STL можно вставить текстом в пределах формата и размера статьи. В статье с блоком результата оставшаяся upload: вне объявленных входных полей также запрещена; обычные статьи с примерами upload: сохраняются. Не публикуйте закрытые результаты через files_publish.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
@@ -548,6 +563,18 @@ confirm — slug проекта, без него ничего не меняет�
 | `source` | да | строка до 64 К знаков | текст блока плейбука (YAML v1) |
 | `dry_run` |  | `true` / `false` | только план и проверки, без вызовов шагов |
 
+## Путеводители
+
+### `guide` — Путеводитель по большой задаче
+
+Путеводитель — карточка большой задачи по шагам (презентация, журнал решений, практики): без аргументов — список; name (имя из списка) — обзор и первый шаг; name и step (номер шага) — текст шага. project (slug или p-id) — ещё и карточки guides/ этого проекта (право чтения). В ответе version и sha256 карточки. Только текст: ничего не вызывает и прав не даёт; вопросы 🧑 решает человек.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `name` |  | строка |  |
+| `step` |  | число |  |
+| `project` |  | строка |  |
+
 ## Обратная связь
 
 ### `spiridus_feedback` — Обратная связь о Spiridus
@@ -659,7 +686,7 @@ PNG в порядке frames → H.264 MP4 + постер. Без сети, 24/3
 
 ### `blender_run` — Blender: сценарий, рендер, конвертация
 
-Выполнить сценарий Blender на Python (bpy) в изолированной песочнице (без сети, 4 ГБ, 2 ядра, 300 с): рендер Cycles, конвертация и подготовка моделей. Входные файлы — inputs (артефакты прошлых задач, например model.stl из cad_run). Ответ — сводка (объекты, файлы, ошибка с трассировкой), print сценария (output), картинки PNG прямо в ответе, ссылки на файлы; block — готовый ```stl. Помощники сценария load(), render(), export(), камера и выгрузка модели — render_block_docs stl, раздел «Blender»
+Выполнить сценарий Blender на Python (bpy) в изолированной песочнице (без сети, 4 ГБ, 2 ядра, 300 с на вызов): рендер Cycles, конвертация и подготовка моделей. Входные файлы — inputs (артефакты прошлых задач, например model.stl из cad_run). Ответ — сводка (объекты, файлы, ошибка с трассировкой), print сценария (output), PNG в ответе, ссылки на файлы; block — готовый ```stl. Помощники сценария load(), render(), export(), камера и выгрузка модели — render_block_docs stl, раздел «Blender»
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
@@ -721,6 +748,7 @@ Chromium: раскладка, подписи, interact. markdown/markdown_file �
 | `interact[].steps[].shot` |  | `true` |  |
 | `interact[].steps[].after` |  | число 0–5000 |  |
 | `build` |  | строка | точная сборка |
+| `reading` |  | `true` / `false` | устойчивость чтения: CLS, уход текста, прокрутка и фокус без действий читателя; провал — clean = false. render_block_docs check |
 | `lint` |  | `true` / `false` | линтеры блоков и текста: по умолчанию да; замечания kind: lint не меняют clean без strict: ["lint"] |
 | `brief` |  | `true` / `false` | краткий ответ: замечания без подсказок hint (рецепты — render_recipes), без show_user и списка файлов, JSON без отступов; для повторных проверок. По умолчанию нет: подсказка — у первого замечания каждого рецепта |
 | `strict` |  | массив: `warning`, `layout`, `text`, `lint` | строгая приёмка: warning (предупреждения блоков и якорей, неполная проверка картинок), layout (предупреждения оформления), text, lint меняют clean. Без strict — ошибки сборки, нечитаемые подписи и interact |
@@ -1111,7 +1139,7 @@ PDF до 32 МиБ по ссылке → Markdown по страницам: те�
 
 ### `blender_render_video` — Blender: ролик из сцены
 
-Фоновый рендер bpy частями по 4 кадра, прогресс кадров и MP4 с постером. Запускайте ?async=1 или tools.blender_render_video.start. GPU по умолчанию; CPU — явный build. До 1200 кадров, 24/30 fps, 720p/1080p, сегменты до 60 МиБ. Справка: blender-video.
+Фоновый рендер bpy частями по 4 кадра, прогресс кадров и MP4 с постером. Запускайте ?async=1 или tools.blender_render_video.start. GPU (OptiX) по умолчанию; CPU — явный build. До 1200 кадров, 24/30 fps, 720p/1080p, сегменты до 60 МиБ. Справка: blender-video.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
@@ -1579,6 +1607,171 @@ QElectroTech: нарисовать электрическую схему или 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
 | `source` | да | строка до 32 К знаков | YAML блока tts; # result: и # build: — в заголовке; JSON не принимается |
+| `build` |  | строка | точная сборка |
+| `variant` |  | строка | без версии |
+| `project` |  | строка | проект Spiridus: slug/id |
+
+## Сеансы GUI
+
+### `gui_session_open` — Открыть CPU-сеанс GUI
+
+Открыть CPU-сеанс GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `build` |  | строка до 64 знаков |  |
+| `keep` |  | `true` / `false` |  |
+| `variant` |  | строка | без версии |
+
+### `gui_describe` — Возможности GUI-сеанса
+
+Возможности GUI-сеанса. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+
+### `gui_input` — Ввести клавиши или мышь в GUI
+
+Ввести клавиши или мышь в GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `event` | да | объект { kind, keys } или объект { kind, text } или объект { kind, x, y, durationMs, hoverMs } или объект { kind, x, y, durationMs, hoverMs } |  |
+| `step` |  | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+
+### `gui_wait` — Дождаться проверяемого состояния GUI
+
+Дождаться проверяемого состояния GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `predicate` | да | `ready`, `document`, `text` |  |
+| `text` |  | строка до 4 К знаков |  |
+| `timeoutMs` | да | целое 1–15000 |  |
+
+### `gui_snapshot` — Снимок всего интерфейса программы
+
+Снимок всего интерфейса программы. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `mode` | да | `ui` |  |
+| `format` | да | `png` |  |
+| `width` | да | `1280` |  |
+| `height` | да | `720` |  |
+| `project` |  | строка |  |
+
+### `gui_checkpoint` — Проверенная точка сохранения GUI
+
+Проверенная точка сохранения GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `project` |  | строка |  |
+
+### `gui_cancel` — Отменить и закрыть GUI-сеанс
+
+Отменить и закрыть GUI-сеанс. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+
+### `gui_record_start` — Начать запись экрана GUI
+
+Начать запись экрана GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `scenario` | да | объект { id, version } |  |
+| `scenario.id` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `scenario.version` | да | целое 1–1000000 |  |
+| `project` |  | строка |  |
+
+### `gui_record_stop` — Остановить и приватно сохранить клип GUI
+
+Остановить и приватно сохранить клип GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `project` |  | строка |  |
+
+### `gui_batch` — Пакет до 20 команд GUI
+
+Пакет до 20 команд GUI. CPU GUI v1: справка render_block_docs lesson-video.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `session` | да | строка `^[a-f0-9]{24}$` |  |
+| `commands` | да | массив до 20: объект { id, action, event } или объект { id, action, predicate, text, timeoutMs } |  |
+
+### `gui_lesson_montage` — Монтаж урока GUI
+
+Служебный монтаж gui_lesson_render: немой клип gui_record_stop + реплики tts_run → MP4 с постером, удержания кадра под длину речи, кольца клика из журнала указателя, приближение шагов. Приватный набор, кеш по входам.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `recording` | да | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | private:<id>/recording.json из gui_record_stop |
+| `replicas` |  | массив до 32: объект { step, speech } | Реплики: шаг записи (step из gui_input/gui_batch) и набор tts_run; реплика начинается с событием шага |
+| `replicas[].step` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `replicas[].speech` | да | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | phrases.json набора tts_run |
+| `focus` |  | массив до 32: объект { step, scale } | Приближение кадра на время шага вокруг указателя |
+| `focus[].step` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `focus[].scale` | да | число 1.25–3 |  |
+| `project` |  | строка | проект Spiridus: slug/id |
+
+### `gui_lesson_render` — Собрать урок GUI
+
+Урок из записи GUI: монтаж gui_lesson_montage (кеш), титры WebVTT из фраз tts_run и главы по шагам сценария. Замена реплики пересчитывает только речь и монтаж, правка глав — только титры и главы; GUI не перезапускается.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `recording` | да | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | private:<id>/recording.json из gui_record_stop |
+| `replicas` |  | массив до 32: объект { step, speech } | Реплики: шаг записи (step из gui_input/gui_batch) и набор tts_run; реплика начинается с событием шага |
+| `replicas[].step` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `replicas[].speech` | да | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | phrases.json набора tts_run |
+| `focus` |  | массив до 32: объект { step, scale } | Приближение кадра на время шага вокруг указателя |
+| `focus[].step` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `focus[].scale` | да | число 1.25–3 |  |
+| `chapters` |  | массив до 32: объект { step, title } | Главы: начало — событие шага в ролике |
+| `chapters[].step` | да | строка `^[a-z][a-z0-9-]{0,63}$` |  |
+| `chapters[].title` | да | строка до 200 знаков |  |
+| `project` |  | строка | проект Spiridus: slug/id |
+
+## Нотации
+
+### `recipe_run` — Рецепт: рассчитать КБЖУ без цен
+
+Строгий YAML v1, полуфабрикаты по выходу, КБЖУ/порция/100 г, сырьё и schema.org в песочнице без сети. Продукты — из разрешённой проекции снимка Source, иначе из закреплённой выборки USDA FDC. Возвращает набор и блок recipe. Справка: render_block_docs recipe.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `source` | да | строка до 64 К знаков |  |
+| `recipes` |  | массив до 31: строка до 64 К знаков |  |
+| `library` |  | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | Сохранённая проекция Source culinary-snapshot-1, до 1,5 МиБ |
+| `input` |  | ссылка `upload:…` или `artifact:…` или `private:…` или `blob:sha256/…` | input.json предыдущего результата для повторного расчёта по тем же снимкам |
+| `servings` |  | число до 1000 |  |
+| `build` |  | строка | точная сборка |
+| `variant` |  | строка | без версии |
+| `project` |  | строка | проект Spiridus: slug/id |
+
+## Нотации
+
+### `recipe_exchange` — Рецепт: обмен schema.org JSON-LD
+
+Импорт Recipe из Mealie/Tandoor/сайта с картой потерь и неподтверждёнными полями либо обратимый экспорт original из recipe-import-1. URL не скачиваются. Экспорт рассчитанного YAML — файл recipe.jsonld инструмента recipe_run.
+
+| Аргумент | Обязателен | Тип | Что |
+|---|---|---|---|
+| `operation` | да | `decode`, `encode-original` |  |
+| `jsonld` | да | строка до 1024 К знаков |  |
 | `build` |  | строка | точная сборка |
 | `variant` |  | строка | без версии |
 | `project` |  | строка | проект Spiridus: slug/id |

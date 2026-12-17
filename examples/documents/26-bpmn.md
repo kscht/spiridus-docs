@@ -105,281 +105,281 @@
   <bpmndi:BPMNDiagram id="Diagram_Defs_visit">
     <bpmndi:BPMNPlane id="Plane_Defs_visit" bpmnElement="Collab_visit">
       <bpmndi:BPMNShape id="Shape_P_patient" bpmnElement="P_patient" bioc:fill="#dbe9ff" bioc:stroke="#2f6fde" color:background-color="#dbe9ff" color:border-color="#2f6fde" isHorizontal="true">
-        <dc:Bounds x="40" y="80" width="5200" height="320" />
+        <dc:Bounds x="20" y="64" width="2600" height="256" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_P_clinic" bpmnElement="P_clinic" bioc:fill="#fff1dc" bioc:stroke="#b45309" color:background-color="#fff1dc" color:border-color="#b45309" isHorizontal="true">
-        <dc:Bounds x="40" y="480" width="5200" height="640" />
+        <dc:Bounds x="20" y="384" width="2600" height="512" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_L_reg" bpmnElement="L_reg" bioc:fill="#fff1dc" bioc:stroke="#b45309" color:background-color="#fff1dc" color:border-color="#b45309" isHorizontal="true">
-        <dc:Bounds x="100" y="480" width="5140" height="320" />
+        <dc:Bounds x="50" y="384" width="2570" height="256" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_L_doc" bpmnElement="L_doc" bioc:fill="#fff8ec" bioc:stroke="#b45309" color:background-color="#fff8ec" color:border-color="#b45309" isHorizontal="true">
-        <dc:Bounds x="100" y="800" width="5140" height="320" />
+        <dc:Bounds x="50" y="640" width="2570" height="256" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_P_lab" bpmnElement="P_lab" bioc:fill="#dff5e6" bioc:stroke="#2e8b57" color:background-color="#dff5e6" color:border-color="#2e8b57" isHorizontal="true">
-        <dc:Bounds x="40" y="1200" width="5200" height="320" />
+        <dc:Bounds x="20" y="960" width="2600" height="256" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_sA" bpmnElement="sA" bioc:fill="#e3fcec" bioc:stroke="#1f8f4e" color:background-color="#e3fcec" color:border-color="#1f8f4e">
-        <dc:Bounds x="262" y="182" width="36" height="36" />
+        <dc:Bounds x="126" y="146" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="228.826171875" y="234" width="102.34765625" height="42.0" />
+          <dc:Bounds x="141" y="237" width="94" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_a1" bpmnElement="a1" bioc:fill="#ffffff" bioc:stroke="#2f6fde" color:background-color="#ffffff" color:border-color="#2f6fde">
-        <dc:Bounds x="495" y="155" width="130" height="90" />
+        <dc:Bounds x="224" y="132" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_a2" bpmnElement="a2" bioc:fill="#ffffff" bioc:stroke="#2f6fde" color:background-color="#ffffff" color:border-color="#2f6fde">
-        <dc:Bounds x="775" y="155" width="130" height="90" />
+        <dc:Bounds x="384" y="132" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_a3" bpmnElement="a3" bioc:fill="#ffffff" bioc:stroke="#2f6fde" color:background-color="#ffffff" color:border-color="#2f6fde">
-        <dc:Bounds x="1055" y="155" width="130" height="90" />
+        <dc:Bounds x="544" y="132" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_a4" bpmnElement="a4" bioc:fill="#ffffff" bioc:stroke="#2f6fde" color:background-color="#ffffff" color:border-color="#2f6fde">
-        <dc:Bounds x="3622" y="182" width="36" height="36" />
+        <dc:Bounds x="1806" y="146" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3602.56298828125" y="234" width="74.8740234375" height="42.0" />
+          <dc:Bounds x="1757" y="189" width="126" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_a5" bpmnElement="a5" bioc:fill="#ffffff" bioc:stroke="#2f6fde" color:background-color="#ffffff" color:border-color="#2f6fde">
-        <dc:Bounds x="3855" y="155" width="130" height="90" />
+        <dc:Bounds x="1904" y="132" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_eA" bpmnElement="eA" bioc:fill="#ffe1e1" bioc:stroke="#c0392b" color:background-color="#ffe1e1" color:border-color="#c0392b">
-        <dc:Bounds x="4182" y="182" width="36" height="36" />
+        <dc:Bounds x="2086" y="146" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4161.24365234375" y="234" width="77.5126953125" height="42.0" />
+          <dc:Bounds x="2035" y="189" width="130" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_sB" bpmnElement="sB" bioc:fill="#e3fcec" bioc:stroke="#1f8f4e" color:background-color="#e3fcec" color:border-color="#1f8f4e">
-        <dc:Bounds x="822" y="582" width="36" height="36" />
+        <dc:Bounds x="406" y="466" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="805.21533203125" y="634" width="69.5693359375" height="42.0" />
+          <dc:Bounds x="363" y="509" width="114" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_b1" bpmnElement="b1" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="1055" y="555" width="130" height="90" />
+        <dc:Bounds x="504" y="452" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_r2" bpmnElement="r2" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="4975" y="555" width="130" height="90" />
+        <dc:Bounds x="2464" y="452" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_b2" bpmnElement="b2" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="1335" y="875" width="130" height="90" />
+        <dc:Bounds x="644" y="708" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_gB" bpmnElement="gB" bioc:fill="#fff3bf" bioc:stroke="#b8860b" color:background-color="#fff3bf" color:border-color="#b8860b">
-        <dc:Bounds x="1655" y="895" width="50" height="50" />
+        <dc:Bounds x="822" y="718" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1644.8564453125" y="961" width="70.287109375" height="42.0" />
+          <dc:Bounds x="783" y="769" width="114" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_b3" bpmnElement="b3" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="1895" y="875" width="130" height="90" />
+        <dc:Bounds x="924" y="708" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_bc" bpmnElement="bc" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="3062" y="902" width="36" height="36" />
+        <dc:Bounds x="1526" y="722" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3114.56298828125" y="954" width="74.8740234375" height="42.0" />
+          <dc:Bounds x="1477" y="691" width="126" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Join_visit" bpmnElement="Join_visit">
-        <dc:Bounds x="4175" y="895" width="50" height="50" />
+        <dc:Bounds x="2082" y="718" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_F_join_b5" bpmnElement="F_join_b5">
-        <di:waypoint x="4225" y="920" />
-        <di:waypoint x="4415" y="920" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="2118" y="736" /><di:waypoint x="2184" y="736" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Shape_b5" bpmnElement="b5" bioc:fill="#ffffff" bioc:stroke="#b45309" color:background-color="#ffffff" color:border-color="#b45309">
-        <dc:Bounds x="4415" y="875" width="130" height="90" />
+        <dc:Bounds x="2184" y="708" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_eB" bpmnElement="eB" bioc:fill="#ffe1e1" bioc:stroke="#c0392b" color:background-color="#ffe1e1" color:border-color="#c0392b">
-        <dc:Bounds x="4742" y="902" width="36" height="36" />
+        <dc:Bounds x="2366" y="722" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4723.82421875" y="1002" width="72.3515625" height="42.0" />
+          <dc:Bounds x="2324" y="691" width="113" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_sL" bpmnElement="sL" bioc:fill="#e3fcec" bioc:stroke="#1f8f4e" color:background-color="#e3fcec" color:border-color="#1f8f4e">
-        <dc:Bounds x="2222" y="1302" width="36" height="36" />
+        <dc:Bounds x="1106" y="1042" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2190.79833984375" y="1354" width="98.4033203125" height="42.0" />
+          <dc:Bounds x="1075" y="1085" width="90" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_l1" bpmnElement="l1" isExpanded="false" bioc:fill="#bfe9cf" bioc:stroke="#2e8b57" color:background-color="#bfe9cf" color:border-color="#2e8b57">
-        <dc:Bounds x="2455" y="1275" width="130" height="90" />
+        <dc:Bounds x="1203" y="1028" width="114" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_l2" bpmnElement="l2" bioc:fill="#ffffff" bioc:stroke="#2e8b57" color:background-color="#ffffff" color:border-color="#2e8b57">
-        <dc:Bounds x="2735" y="1275" width="130" height="90" />
+        <dc:Bounds x="1365" y="1028" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_eL" bpmnElement="eL" bioc:fill="#ffe1e1" bioc:stroke="#c0392b" color:background-color="#ffe1e1" color:border-color="#c0392b">
-        <dc:Bounds x="3062" y="1302" width="36" height="36" />
+        <dc:Bounds x="1526" y="1042" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3027.3154296875" y="1354" width="105.369140625" height="42.0" />
+          <dc:Bounds x="1492" y="1085" width="96" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_F_sA_a1" bpmnElement="F_sA_a1" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="298" y="200" />
-        <di:waypoint x="495" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="154" y="160" /><di:waypoint x="224" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_a1_a2" bpmnElement="F_a1_a2" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="625" y="200" />
-        <di:waypoint x="775" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="336" y="160" /><di:waypoint x="384" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_a2_a3" bpmnElement="F_a2_a3" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="905" y="200" />
-        <di:waypoint x="1055" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="496" y="160" /><di:waypoint x="544" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_a3_a4" bpmnElement="F_a3_a4" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="1185" y="200" />
-        <di:waypoint x="3622" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="656" y="160" /><di:waypoint x="1806" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_a4_a5" bpmnElement="F_a4_a5" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="3658" y="200" />
-        <di:waypoint x="3855" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="1834" y="160" /><di:waypoint x="1904" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_a5_eA" bpmnElement="F_a5_eA" bioc:stroke="#2f6fde" color:border-color="#2f6fde">
-        <di:waypoint x="3985" y="200" />
-        <di:waypoint x="4182" y="200" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="2016" y="160" /><di:waypoint x="2086" y="160" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_sB_b1" bpmnElement="F_sB_b1" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="858" y="600" />
-        <di:waypoint x="1055" y="600" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="434" y="480" /><di:waypoint x="504" y="480" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_b1_b2" bpmnElement="F_b1_b2" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="1185" y="600" />
-        <di:waypoint x="1298" y="600" />
-        <di:waypoint x="1298" y="920" />
-        <di:waypoint x="1335" y="920" />
-      </bpmndi:BPMNEdge>
+        
+        
+        
+        
+      <di:waypoint x="616" y="480" /><di:waypoint x="649" y="480" /><di:waypoint x="649" y="736" /><di:waypoint x="644" y="736" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_b2_gB" bpmnElement="F_b2_gB" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="1465" y="920" />
-        <di:waypoint x="1655" y="920" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="756" y="736" /><di:waypoint x="822" y="736" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_gB_b3" bpmnElement="F_gB_b3" bioc:stroke="#b45309" color:border-color="#b45309">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1792.87060546875" y="871" width="18.2587890625" height="24.0" />
+        <di:waypoint x="858" y="736" /><di:waypoint x="924" y="736" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="874" y="702" width="22" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="1705" y="920" />
-        <di:waypoint x="1725" y="920" />
-        <di:waypoint x="1725" y="911" />
-        <di:waypoint x="1879" y="911" />
-        <di:waypoint x="1879" y="855" />
-        <di:waypoint x="1960" y="855" />
-        <di:waypoint x="1960" y="875" />
+        
+        
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_gB_b5" bpmnElement="F_gB_b5" bioc:stroke="#b45309" color:border-color="#b45309">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2904.5390625" y="863" width="25.921875" height="24.0" />
+        <di:waypoint x="840" y="718" /><di:waypoint x="840" y="671" /><di:waypoint x="2078" y="671" /><di:waypoint x="2078" y="736" /><di:waypoint x="2082" y="736" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="796" y="684" width="28" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="1680" y="895" />
-        <di:waypoint x="1680" y="839" />
-        <di:waypoint x="4155" y="839" />
-        <di:waypoint x="4155" y="920" />
-        <di:waypoint x="4175" y="920" />
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_b3_bc" bpmnElement="F_b3_bc" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="2025" y="920" />
-        <di:waypoint x="3062" y="920" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="1036" y="736" /><di:waypoint x="1526" y="736" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_bc_r2" bpmnElement="F_bc_r2" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="3098" y="920" />
-        <di:waypoint x="4139" y="920" />
-        <di:waypoint x="4139" y="954" />
-        <di:waypoint x="4399" y="954" />
-        <di:waypoint x="4399" y="981" />
-        <di:waypoint x="4955" y="981" />
-        <di:waypoint x="4955" y="600" />
-        <di:waypoint x="4975" y="600" />
-      </bpmndi:BPMNEdge>
+        
+        
+        
+        
+        
+        
+        
+        
+      <di:waypoint x="1554" y="736" /><di:waypoint x="2070" y="736" /><di:waypoint x="2070" y="766" /><di:waypoint x="2168" y="766" /><di:waypoint x="2168" y="780" /><di:waypoint x="2596" y="780" /><di:waypoint x="2596" y="677" /><di:waypoint x="2628" y="677" /><di:waypoint x="2628" y="480" /><di:waypoint x="2576" y="480" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_r2_b5" bpmnElement="F_r2_b5" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="5040" y="555" />
-        <di:waypoint x="5040" y="535" />
-        <di:waypoint x="4209" y="535" />
-        <di:waypoint x="4209" y="875" />
-        <di:waypoint x="4200" y="875" />
-        <di:waypoint x="4200" y="895" />
-      </bpmndi:BPMNEdge>
+        
+        
+        
+        
+        
+        
+      <di:waypoint x="2520" y="452" /><di:waypoint x="2520" y="428" /><di:waypoint x="2105" y="428" /><di:waypoint x="2105" y="700" /><di:waypoint x="2100" y="700" /><di:waypoint x="2100" y="718" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_b5_eB" bpmnElement="F_b5_eB" bioc:stroke="#b45309" color:border-color="#b45309">
-        <di:waypoint x="4545" y="920" />
-        <di:waypoint x="4742" y="920" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="2296" y="736" /><di:waypoint x="2366" y="736" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_sL_l1" bpmnElement="F_sL_l1" bioc:stroke="#2e8b57" color:border-color="#2e8b57">
-        <di:waypoint x="2258" y="1320" />
-        <di:waypoint x="2455" y="1320" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="1134" y="1056" /><di:waypoint x="1203" y="1056" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_l1_l2" bpmnElement="F_l1_l2" bioc:stroke="#2e8b57" color:border-color="#2e8b57">
-        <di:waypoint x="2585" y="1320" />
-        <di:waypoint x="2735" y="1320" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="1317" y="1056" /><di:waypoint x="1365" y="1056" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_l2_eL" bpmnElement="F_l2_eL" bioc:stroke="#2e8b57" color:border-color="#2e8b57">
-        <di:waypoint x="2865" y="1320" />
-        <di:waypoint x="3062" y="1320" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="1477" y="1056" /><di:waypoint x="1526" y="1056" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_a1_sB" bpmnElement="M_a1_sB" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="676.88818359375" y="240" width="50.2236328125" height="24.0" />
+        <di:waypoint x="336" y="176" /><di:waypoint x="360" y="176" /><di:waypoint x="360" y="480" /><di:waypoint x="406" y="480" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="271" y="202" width="49" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="625" y="200" />
-        <di:waypoint x="645" y="200" />
-        <di:waypoint x="645" y="216" />
-        <di:waypoint x="759" y="216" />
-        <di:waypoint x="759" y="600" />
-        <di:waypoint x="822" y="600" />
+        
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_a2_b2" bpmnElement="M_a2_b2" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1202.64599609375" y="499" width="33.7080078125" height="24.0" />
+        <di:waypoint x="440" y="132" /><di:waypoint x="440" y="112" /><di:waypoint x="110" y="112" /><di:waypoint x="110" y="371" /><di:waypoint x="4" y="371" /><di:waypoint x="4" y="912" /><di:waypoint x="624" y="912" /><di:waypoint x="624" y="736" /><di:waypoint x="644" y="736" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="456" y="98" width="35" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="905" y="200" />
-        <di:waypoint x="925" y="200" />
-        <di:waypoint x="925" y="216" />
-        <di:waypoint x="1039" y="216" />
-        <di:waypoint x="1039" y="539" />
-        <di:waypoint x="1400" y="539" />
-        <di:waypoint x="1400" y="875" />
+        
+        
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_b3_sL" bpmnElement="M_b3_sL" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2051.4853515625" y="1171" width="97.029296875" height="24.0" />
+        <di:waypoint x="980" y="764" /><di:waypoint x="980" y="918" /><di:waypoint x="1120" y="918" /><di:waypoint x="1120" y="1042" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="996" y="782" width="89" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="1960" y="965" />
-        <di:waypoint x="1960" y="1147" />
-        <di:waypoint x="2240" y="1147" />
-        <di:waypoint x="2240" y="1302" />
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_a3_l1" bpmnElement="M_a3_l1" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1216.853515625" y="1560" width="46.29296875" height="24.0" />
+        <di:waypoint x="600" y="132" /><di:waypoint x="600" y="112" /><di:waypoint x="560" y="112" /><di:waypoint x="560" y="0" /><di:waypoint x="-20" y="0" /><di:waypoint x="-20" y="1280" /><di:waypoint x="1260" y="1280" /><di:waypoint x="1260" y="1084" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="616" y="98" width="46" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="1120" y="155" />
-        <di:waypoint x="1120" y="0" />
-        <di:waypoint x="-40" y="0" />
-        <di:waypoint x="-40" y="1600" />
-        <di:waypoint x="2520" y="1600" />
-        <di:waypoint x="2520" y="1365" />
+        
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_l2_bc" bpmnElement="M_l2_bc" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2902.3408203125" y="1053" width="75.318359375" height="24.0" />
+        <di:waypoint x="1421" y="1028" /><di:waypoint x="1421" y="1008" /><di:waypoint x="1400" y="1008" /><di:waypoint x="1400" y="874" /><di:waypoint x="1540" y="874" /><di:waypoint x="1540" y="750" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="1437" y="994" width="71" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="2800" y="1275" />
-        <di:waypoint x="2800" y="1093" />
-        <di:waypoint x="3080" y="1093" />
-        <di:waypoint x="3080" y="938" />
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_r2_a4" bpmnElement="M_r2_a4" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="4471.30859375" y="122" width="98.3828125" height="24.0" />
+        <di:waypoint x="2520" y="452" /><di:waypoint x="2520" y="432" /><di:waypoint x="2628" y="432" /><di:waypoint x="2628" y="126" /><di:waypoint x="2032" y="126" /><di:waypoint x="2032" y="116" /><di:waypoint x="1820" y="116" /><di:waypoint x="1820" y="146" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="2285" y="87" width="90" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="5040" y="555" />
-        <di:waypoint x="5040" y="162" />
-        <di:waypoint x="4001" y="162" />
-        <di:waypoint x="4001" y="139" />
-        <di:waypoint x="3640" y="139" />
-        <di:waypoint x="3640" y="182" />
+        
+        
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_M_a5_b5" bpmnElement="M_a5_b5" bioc:stroke="#7a7a7a" color:border-color="#7a7a7a">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3932" y="420" width="34" height="24" />
+        <di:waypoint x="1960" y="188" /><di:waypoint x="1960" y="384" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="1976" y="206" width="35" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="3920" y="245" />
-        <di:waypoint x="3920" y="480" />
+        
+        
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
@@ -411,95 +411,95 @@
   <bpmndi:BPMNDiagram id="Diagram_Defs_lab">
     <bpmndi:BPMNPlane id="Plane_Defs_lab" bpmnElement="Proc_labdiag">
       <bpmndi:BPMNShape id="Shape_ls" bpmnElement="ls">
-        <dc:Bounds x="170" y="58" width="36" height="36" />
+        <dc:Bounds x="174" y="48" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="210.79833984375" y="110" width="98.4033203125" height="42.0" />
+          <dc:Bounds x="120" y="17" width="136" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt1" bpmnElement="lt1">
-        <dc:Bounds x="123" y="187" width="130" height="90" />
+        <dc:Bounds x="131" y="124" width="115" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt2" bpmnElement="lt2">
-        <dc:Bounds x="123" y="370" width="130" height="90" />
+        <dc:Bounds x="132" y="228" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lsub" bpmnElement="lsub">
-        <dc:Bounds x="115.26708984375" y="553" width="145.4658203125" height="90" />
+        <dc:Bounds x="120" y="332" width="136" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt3" bpmnElement="lt3">
-        <dc:Bounds x="123" y="736" width="130" height="90" />
+        <dc:Bounds x="132" y="436" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lg" bpmnElement="lg">
-        <dc:Bounds x="163" y="919" width="50" height="50" />
+        <dc:Bounds x="170" y="540" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt4" bpmnElement="lt4">
-        <dc:Bounds x="123" y="1062" width="130" height="90" />
+        <dc:Bounds x="132" y="624" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt5" bpmnElement="lt5">
-        <dc:Bounds x="123" y="1245" width="130" height="90" />
+        <dc:Bounds x="132" y="728" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_le1" bpmnElement="le1">
-        <dc:Bounds x="170" y="1428" width="36" height="36" />
+        <dc:Bounds x="174" y="832" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="150.56298828125" y="1480" width="74.8740234375" height="42.0" />
+          <dc:Bounds x="100" y="875" width="128" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_lt6" bpmnElement="lt6">
-        <dc:Bounds x="123" y="1557" width="130" height="90" />
+        <dc:Bounds x="132" y="908" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_le2" bpmnElement="le2">
-        <dc:Bounds x="170" y="1740" width="36" height="36" />
+        <dc:Bounds x="174" y="1012" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="146.70068359375" y="1792" width="82.5986328125" height="60.0" />
+          <dc:Bounds x="120" y="1055" width="135" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_lf1" bpmnElement="lf1">
-        <di:waypoint x="188" y="94" />
-        <di:waypoint x="188" y="187" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="76" /><di:waypoint x="188" y="124" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf2" bpmnElement="lf2">
-        <di:waypoint x="188" y="277" />
-        <di:waypoint x="188" y="370" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="180" /><di:waypoint x="188" y="228" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf3" bpmnElement="lf3">
-        <di:waypoint x="188" y="460" />
-        <di:waypoint x="188" y="553" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="284" /><di:waypoint x="188" y="332" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf4" bpmnElement="lf4">
-        <di:waypoint x="188" y="643" />
-        <di:waypoint x="188" y="736" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="388" /><di:waypoint x="188" y="436" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf5" bpmnElement="lf5">
-        <di:waypoint x="188" y="826" />
-        <di:waypoint x="188" y="919" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="492" /><di:waypoint x="188" y="540" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf6" bpmnElement="lf6">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="212" y="1007.5" width="91.6015625" height="24.0" />
+        <di:waypoint x="188" y="576" /><di:waypoint x="188" y="624" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="204" y="594" width="85" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="188" y="969" />
-        <di:waypoint x="188" y="1062" />
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf7" bpmnElement="lf7">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="354" y="1265" width="34.5556640625" height="24.0" />
+        <di:waypoint x="206" y="558" /><di:waypoint x="330" y="558" /><di:waypoint x="330" y="825" /><di:waypoint x="264" y="825" /><di:waypoint x="264" y="936" /><di:waypoint x="244" y="936" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="222" y="524" width="36" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="213" y="944" />
-        <di:waypoint x="330" y="944" />
-        <di:waypoint x="330" y="1602" />
-        <di:waypoint x="253" y="1602" />
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf8" bpmnElement="lf8">
-        <di:waypoint x="188" y="1152" />
-        <di:waypoint x="188" y="1245" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="680" /><di:waypoint x="188" y="728" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf9" bpmnElement="lf9">
-        <di:waypoint x="188" y="1335" />
-        <di:waypoint x="188" y="1428" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="784" /><di:waypoint x="188" y="832" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_lf10" bpmnElement="lf10">
-        <di:waypoint x="188" y="1647" />
-        <di:waypoint x="188" y="1740" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="964" /><di:waypoint x="188" y="1012" /></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 <process id="Proc_transport" name="Транспортировка проб" isExecutable="false">
@@ -528,95 +528,95 @@
   <bpmndi:BPMNDiagram id="Diagram_Defs_transport">
     <bpmndi:BPMNPlane id="Plane_Defs_transport" bpmnElement="Proc_transport">
       <bpmndi:BPMNShape id="Shape_ts" bpmnElement="ts">
-        <dc:Bounds x="170" y="58" width="36" height="36" />
+        <dc:Bounds x="174" y="48" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="220.66162109375" y="110" width="126.6767578125" height="42.0" />
+          <dc:Bounds x="131" y="3" width="115" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt1" bpmnElement="tt1">
-        <dc:Bounds x="118.26123046875" y="187" width="139.4775390625" height="90" />
+        <dc:Bounds x="123" y="124" width="131" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt2" bpmnElement="tt2">
-        <dc:Bounds x="123" y="370" width="130" height="90" />
+        <dc:Bounds x="132" y="228" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt3" bpmnElement="tt3">
-        <dc:Bounds x="123" y="553" width="130" height="90" />
+        <dc:Bounds x="132" y="332" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt4" bpmnElement="tt4">
-        <dc:Bounds x="123" y="736" width="130" height="90" />
+        <dc:Bounds x="132" y="436" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt5" bpmnElement="tt5">
-        <dc:Bounds x="123" y="919" width="130" height="90" />
+        <dc:Bounds x="132" y="540" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tg" bpmnElement="tg">
-        <dc:Bounds x="163" y="1102" width="50" height="50" />
+        <dc:Bounds x="170" y="644" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt6" bpmnElement="tt6">
-        <dc:Bounds x="123" y="1245" width="130" height="90" />
+        <dc:Bounds x="132" y="728" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_te1" bpmnElement="te1">
-        <dc:Bounds x="170" y="1428" width="36" height="36" />
+        <dc:Bounds x="174" y="832" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="140.00146484375" y="1480" width="95.9970703125" height="42.0" />
+          <dc:Bounds x="92" y="875" width="144" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_tt7" bpmnElement="tt7">
-        <dc:Bounds x="123" y="1557" width="130" height="90" />
+        <dc:Bounds x="132" y="908" width="112" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_te2" bpmnElement="te2">
-        <dc:Bounds x="170" y="1740" width="36" height="36" />
+        <dc:Bounds x="174" y="1012" width="28" height="28" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="139.9091796875" y="1792" width="96.181640625" height="42.0" />
+          <dc:Bounds x="121" y="1055" width="133" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_tf1" bpmnElement="tf1">
-        <di:waypoint x="188" y="94" />
-        <di:waypoint x="188" y="187" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="76" /><di:waypoint x="188" y="124" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf2" bpmnElement="tf2">
-        <di:waypoint x="188" y="277" />
-        <di:waypoint x="188" y="370" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="180" /><di:waypoint x="188" y="228" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf3" bpmnElement="tf3">
-        <di:waypoint x="188" y="460" />
-        <di:waypoint x="188" y="553" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="284" /><di:waypoint x="188" y="332" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf4" bpmnElement="tf4">
-        <di:waypoint x="188" y="643" />
-        <di:waypoint x="188" y="736" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="388" /><di:waypoint x="188" y="436" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf5" bpmnElement="tf5">
-        <di:waypoint x="188" y="826" />
-        <di:waypoint x="188" y="919" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="492" /><di:waypoint x="188" y="540" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf6" bpmnElement="tf6">
-        <di:waypoint x="188" y="1009" />
-        <di:waypoint x="188" y="1102" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="596" /><di:waypoint x="188" y="644" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf7" bpmnElement="tf7">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="212" y="1190.5" width="58.4814453125" height="24.0" />
+        <di:waypoint x="188" y="680" /><di:waypoint x="188" y="728" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="204" y="698" width="56" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="188" y="1152" />
-        <di:waypoint x="188" y="1245" />
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf8" bpmnElement="tf8">
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="366" y="1356.5" width="83.001953125" height="24.0" />
+        <di:waypoint x="206" y="662" /><di:waypoint x="342" y="662" /><di:waypoint x="342" y="825" /><di:waypoint x="264" y="825" /><di:waypoint x="264" y="936" /><di:waypoint x="244" y="936" /><bpmndi:BPMNLabel>
+          <dc:Bounds x="222" y="628" width="77" height="16" />
         </bpmndi:BPMNLabel>
-        <di:waypoint x="213" y="1127" />
-        <di:waypoint x="342" y="1127" />
-        <di:waypoint x="342" y="1602" />
-        <di:waypoint x="253" y="1602" />
+        
+        
+        
+        
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf9" bpmnElement="tf9">
-        <di:waypoint x="188" y="1335" />
-        <di:waypoint x="188" y="1428" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="784" /><di:waypoint x="188" y="832" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_tf10" bpmnElement="tf10">
-        <di:waypoint x="188" y="1647" />
-        <di:waypoint x="188" y="1740" />
-      </bpmndi:BPMNEdge>
+        
+        
+      <di:waypoint x="188" y="964" /><di:waypoint x="188" y="1012" /></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>
