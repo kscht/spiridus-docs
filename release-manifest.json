@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "releaseId": "2026-12-17.1",
-  "sourceCommit": "3de35bb4e6251f32a9a690407a5dfccc847bcc77",
-  "generatedAt": "2026-12-17T11:03:33.271Z",
+  "releaseId": "2026-12-17.2",
+  "sourceCommit": "49a79b87da45febb913ee725740aae604ad8dc64",
+  "generatedAt": "2026-12-17T12:31:59.221Z",
   "contracts": {
     "toolsHash": "3f952b07db293c4e85c223219d67f5b3fdb8ccd9ea8af9967b2f004aee3b6a72",
     "tools": {
@@ -206,7 +206,7 @@
     "LICENSE-CreativeML-OpenRAIL-M.txt": "be351ebe7ac01bcdbb018639aadcfd38f136b7dc3f2a3d4d3a24db51d1b210ef",
     "NOTICE": "0e573c13a7d3b10042754c38a455f9993cdaa5f9d21c0a539d8947d2c837c2f7",
     "README.md": "606a370892853b93bffcc11340273038319d843fbc259c9e5e9f8cdb1cfe3caa",
-    "RELEASE.md": "8219e6373da26e9cbc2b8138c5253de108d5691a8f421768381b7997e7f658ce",
+    "RELEASE.md": "155be974f51c45d0eea3d4d3ede5974d91d5b5305708582ca6305e64465dc19d",
     "api.md": "9698a8a411914d312d690444ac702c08d9c6ad97fa008212d4763dac2958de83",
     "arguments.md": "e887eae4ae0d8184ca6da25656f9b1e7f9b7c9ead54a6eee505c0836eddeca07",
     "blocks/README.md": "bd3e47bfeb364bac8a24293c303523ccc54a47988c01fd6219eb7f12c059b5fd",
