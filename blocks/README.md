@@ -11,6 +11,7 @@
 | [`sandbox`](sandbox.md) | Сборки песочниц |
 | [`abc`](abc.md) | abc — ноты |
 | [`argdown`](argdown.md) | argdown — карта аргументации |
+| [`audio-check`](audio-check.md) | Проверка записи речи |
 | [`base`](base.md) | Представления статей и задач (base) |
 | [`blender-video`](blender-video.md) | Ролик Blender в документе |
 | [`bpmn`](bpmn.md) | bpmn — процессы BPMN 2.0 |

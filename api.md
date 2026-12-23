@@ -36,6 +36,8 @@ Authorization: Bearer sp_...
 | `GET /api/v1/projects` | свои проекты с ролями, ожидающие приглашения и передачи владения |
 | `GET /api/v1/projects/<slug>` · `…/articles/<путь>` | дерево и статья текущей головы `main` (ссылки статьи на ресурсы — на `files/`) |
 | `GET /api/v1/projects/<slug>/files/<путь>` | исходник `.md` — 200 `text/markdown`; ресурс — 302 на подписанную ссылку (до 15 минут); картинка со сценой Excalidraw/draw.io — 200 с очищенной копией, `?info=1` — пометка сцены (JSON), `?source=1` — исходник (editor и выше) |
+| `GET /api/v1/projects/<slug>/publication/external` | внешние цели публикации владельца цели (`targets`) или одна цель по `?target=xt-…`; за флагом `EXTERNAL_PUBLICATION_ENABLED`, только owner проекта |
+| `POST /api/v1/projects/<slug>/publication/external` | действия внешней публикации (`action`: `target-create`, `target-list`, `target`, `target-update`, `token-set`, `token-revoke`, `plan`, `apply`, `journal`, `unpublish`, `reconcile`, `target-delete`); ключ в заголовке `Authorization`, область `docs` |
 | `GET /api/v1/openapi.json` | описание API; без ключа |
 | `GET /api/v1/openapi-chat.json` | то же для чатов: только инструменты модели; `?tools=a,b` — свой набор |
 
@@ -133,6 +135,21 @@ Authorization: Bearer sp_...
 Готовое из кеша возвращается без ключа и расхода квоты: `{ok:true, cached:true, result}`.
 Новый расчёт требует входа, кроме перечисленных гостевых случаев. Это маршрут кнопки
 пересчёта, не универсальная замена `tools/<имя>`; со страницы `/p` он отказывает 403.
+
+## Внешние цели публикации
+
+Действия внешней публикации доступны за флагом `EXTERNAL_PUBLICATION_ENABLED`
+(по умолчанию выключен) и только владельцу цели при активной роли owner проекта.
+`GET /api/v1/projects/<slug>/publication/external` возвращает цели владельца;
+`POST` с `action` создаёт и настраивает цель, принимает токен (`token-set` — только
+канал записи), строит и применяет план, читает журнал и отзывает публикацию.
+Токен не возвращается ни в ответах, ни в ошибках, ни в журнале вызовов; в ответе
+только `token.set` и `token.generation`. `plan` принимает точный `version` статьи и
+необязательный `file` — ресурс проекта той же версии; `apply` расходует план один
+раз, при изменившемся состоянии отвечает 409. Неизвестный исход отправки — статус
+`unknown` до `reconcile`; внешняя правка даёт конфликт, отказ площадки при удалении —
+`removal_failed`. В режиме `manual` отзыв фиксирует `removal_requested`, удаление
+на площадке выполняет владелец цели. Коды причин — в тексте ошибки, как у проектов.
 
 ## Вызов инструмента
 

@@ -11,6 +11,7 @@
 
 | Язык | Поля результата | Входы, где допустима временная ссылка | Главный файл |
 |---|---|---|---|
+| `audio-check` | `result` | — | `report.json` |
 | `blender-video` | `result` | — | `poster.png` |
 | `bpmn` | `result` | — | `snapshot.json` |
 | `comfy` | `result` | — | `image.png` |
@@ -24,6 +25,7 @@
 | `lean` | `result` | — | `result.json` |
 | `lesson-video` | `result` | — | `checkpoint.json` |
 | `modelica` | `result`, `precomputed` | — | `result.csv` |
+| `openscad` | `result` | — | `model.stl` |
 | `plantuml` | `result` | — | `diagram.svg` |
 | `playbook` | `result` | — | `run.json` |
 | `qet` | `result` | `JSON: project` | `folio-1.svg` |
