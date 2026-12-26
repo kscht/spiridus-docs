@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "releaseId": "2026-12-23.1",
-  "sourceCommit": "926da7ba40f1ff6cf0d5a6a55abe60f41bd0c7a3",
-  "generatedAt": "2026-12-23T13:44:00.766Z",
+  "releaseId": "2026-12-26.1",
+  "sourceCommit": "8d4e0fab4c8a70cc2ccd7dd321c9a73bb28edbdb",
+  "generatedAt": "2026-12-26T09:45:54.936Z",
   "contracts": {
     "toolsHash": "b0a9aeaedae4700e286a58894821a6cede5c9c6efb10706525c56133e7152336",
     "tools": {
@@ -168,7 +168,7 @@
       "openscad": "2381bccdb8b8f88be49c59243faf15b38d8fe33986177e06e11a246f968abf0f",
       "plantuml": "29d26c62443df957b8fd3b80393df8fecb62751310f83940d654b1c1947b2ba9",
       "playbook": "64ab5f6a672748668ffb0a7608495bb78b813e7f89983375437e52b3764a2ac8",
-      "projects": "1f63ee88013ee357e2e61ebcfb1ac4c77759a2ca5549eb11c240c1f71a982073",
+      "projects": "f8d331fa570f425191ef6b0c1d9026d255f6a1d8a9fb91fbc1232c5d15509477",
       "pronunciation": "e74b48c617434cfc13260e6ccb02b2ac6bf107030ea9965bcc2b0fb9e4d50e9c",
       "propis": "17a23ac1e51fa4fe938d9037ca6d1d0059706ec8751870efb027bd496690eb15",
       "python": "88f61b4f7f6f259c60d4cfd22c115b409f3b74241a599871d190c8e5bca8dd06",
@@ -209,9 +209,9 @@
     "LICENSE-CreativeML-OpenRAIL-M.txt": "be351ebe7ac01bcdbb018639aadcfd38f136b7dc3f2a3d4d3a24db51d1b210ef",
     "NOTICE": "0e573c13a7d3b10042754c38a455f9993cdaa5f9d21c0a539d8947d2c837c2f7",
     "README.md": "f771242f2bca365bb1eb194ba92937bd3576f2ae124935306788ee8e4426e95c",
-    "RELEASE.md": "a33465648b115639bc4427c03035221d48a9d9dbf01080ca4a204c6ca83e88f4",
-    "api.md": "f951fd6370310d13e9baf4cf797f7c23311892028e29efb3956b0878330f1ffc",
-    "arguments.md": "33b01e125ccf3b1d57f2f34faf7df77217d9d51ae634d97b96d927fdd6aceec4",
+    "RELEASE.md": "6d7abb056747067a54d7d0bee5d1f08b80539be39babc8a07bd3d520c8ad7f70",
+    "api.md": "53556d29c679a2a8540c6312616384a185e1544433969773910c2c10efa85abc",
+    "arguments.md": "0ada437c362d8bdc6770ddf0b46a96a9ef17126fd455489ff817d11a3dce05dd",
     "blocks/README.md": "6ed8e0156f8a27b8a6f4319fd32957fda281494679b6be9d16fe53da3c6c6014",
     "blocks/abc.md": "8c283dc697a1905d947a52e30ed1119afec157371e570deba5dc69549996d0d8",
     "blocks/argdown.md": "4682f4f90a81ef50c57a9718b07a4d8c8424affcd113718963c5618570a4d0f4",
@@ -343,7 +343,7 @@
     "examples/spiridus.py": "99deea530921fd6bb2e56fee13a76c5a44b8fd35d863489c945ef6767fb2a107",
     "feedback.md": "c49c7c4cc6cd2bac5fdeaccd1b15790e7c0d8e7399db4e1ddf8c5cf97218fe95",
     "frame-load.md": "9b756ecd6582564af0012b71b88974ce86fc180158f46e4f3907212cbac9f394",
-    "getting-started.md": "83dedb6d10eb7b48a5575c86658b01f5197e25024f73f1ac0499896472d48f85",
+    "getting-started.md": "d17648891490aee7f3589567d2c6e1d61fa496f432c81b185d69172c48acd0b5",
     "git-access.md": "2ce3193637825e03d7e558dbc98be9f66679f761fc826f387865e79d16ae4f93",
     "guides/README.md": "b2539f899c9f55ccd5c4c49b44964d708ec574b51cae80ececcb415e1037060a",
     "guides/decisions.md": "ebe56c53bf5efad224cc7a6781fa4a79e5ea6e08606946150cc48875c34cfa97",
@@ -352,10 +352,10 @@
     "guides/presentation.md": "bef24e88232f8a2888604b5b27478f76c8591e81e4300ba010ca895f74944000",
     "markdown.md": "7f15794721cd9523d72abebb85f5dfc0adc6987e338a3adcdb1c88d3afd39c58",
     "mcp.md": "af29049789fe8fbfe471435e75ea764b4809d0fb77331eb630e180775a2a9cdd",
-    "projects.md": "1f63ee88013ee357e2e61ebcfb1ac4c77759a2ca5549eb11c240c1f71a982073",
-    "public-catalog.md": "737b84ee9b74c9bf38d53dbcd052900be45c135b42dcea0d1ded48b6401b8f9d",
+    "projects.md": "f8d331fa570f425191ef6b0c1d9026d255f6a1d8a9fb91fbc1232c5d15509477",
+    "public-catalog.md": "5f814de9f9f748f979e2b82333577582919473c989f31afc323169a317acc747",
     "russian.md": "22dc6da9d52c491a9826f68eacb33efe9fb2853274a766e6c5169ed98ccf2688",
     "sessions.md": "c9e1719b5623e0f71f3b30e73babb78a7544556525acd32368f3fb5de57ef4ca",
-    "tools.md": "62a40ffabae3b872d159f01443b86a5fc4015b15188502fd128310629cd18146"
+    "tools.md": "074016b55a7e021f70eb5a14262edd1cd45aa5652b341cc1abb07312e1595418"
   }
 }
