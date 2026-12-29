@@ -206,7 +206,7 @@ connect без storageMode — файловый пилот SQLite/JSONL; с ни
 | `acknowledge` |  | `true` / `false` |  |
 | `storageMode` |  | `external`, `cached`, `mirrored`, `hosted` |  |
 | `scope` |  | массив до 50: строка до 500 знаков |  |
-| `capabilities` |  | массив до 2: `browse`, `cite` |  |
+| `capabilities` |  | массив до 2: `browse`, `cite`, `query` | query — только вместе с browse для mirrored cve-mirror с декларацией и scope ["cve-snapshot.json"]; нужна отдельная регистрация службы |
 | `license` |  | объект { copy, termsHash } |  |
 | `license.copy` | да | `true` / `false` |  |
 | `license.termsHash` | да | строка `^[a-f0-9]{64}$` |  |
@@ -255,11 +255,11 @@ status — свежесть кеша; warm — прогрев проверенн
 
 ### `projects` — Мои проекты
 
-Проекты, где вы участник (с ролью), ваши ожидающие приглашения и предложения передать вам владение. action: "create" со slug (латиница, цифры, дефис; неизменен) и title создаёт проект — нужно право создавать проекты от владельца системы. Только по явной просьбе пользователя: visibility public с access all/link (или private) сразу записывает корневой .spiridus.yml, как project_publish visibility; это разрешение публиковать, а не публикация — статьи выходят наружу только после project_publish plan/publish. Без visibility проект приватный. shared — чужие ресурсы по метке public (ref project:<slug>/<путь>); фильтры kind, query (в пути), source (slug); cursor. Работа внутри проекта — пресет /mcp/p/projects: project_read, project_write и другие.
+Проекты, где вы участник (с ролью), ваши ожидающие приглашения и предложения передать вам владение. action: "create" со slug (латиница, цифры, дефис; неизменен) и title создаёт проект — нужно право создавать проекты от владельца системы. Только по явной просьбе пользователя: visibility public с access all/link (или private) сразу записывает корневой .spiridus.yml, как project_publish visibility; это разрешение публиковать, а не публикация — статьи выходят наружу только после project_publish plan/publish. Без visibility проект приватный. Только по явной просьбе: create-locked со slug и title навсегда запрещает публикацию проекта, приглашения, гостевые ссылки и копирование ресурсов наружу даже владельцу. Снять запрет нельзя. shared — чужие ресурсы по метке public (ref project:<slug>/<путь>); фильтры kind, query (в пути), source (slug); cursor. Работа внутри проекта — пресет /mcp/p/projects: project_read, project_write и другие.
 
 | Аргумент | Обязателен | Тип | Что |
 |---|---|---|---|
-| `action` |  | `list`, `create`, `shared` | list — по умолчанию; create — новый проект |
+| `action` |  | `list`, `create`, `create-locked`, `shared` | list — по умолчанию; create — новый проект; create-locked — новый проект с неснимаемым запретом публикации |
 | `kind` |  | `model`, `image`, `audio`, `video`, `other` |  |
 | `query` |  | строка до 200 знаков |  |
 | `source` |  | строка до 80 знаков |  |
